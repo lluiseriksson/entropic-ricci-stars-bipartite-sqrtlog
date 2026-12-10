@@ -1,0 +1,1104 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=green!45!black,urlcolor=blue!65!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\kEM}{\kappa_{\mathrm{EM}}}
+\newcommand{\kBE}{\kappa_{\mathrm{BE}}}
+\newcommand{\kOR}{\kappa_{\mathrm{OR}}}
+\newcommand{\kCMcb}{\kappa_{\mathrm{CM}}^{\mathrm{cb}}}
+\newcommand{\kstar}{\kappa_{\mathrm{star}}}
+\newcommand{\kdbl}{\kappa_{\mathrm{dbl}}}
+\newcommand{\ddiag}{\delta_{\mathrm{diag}}}
+\newcommand{\Phiunit}{\Phi_{\mathrm{unit}}}
+
+\title{\textbf{The Square-Root-Logarithmic Universality Class of Entropic Ricci Curvature: Weighted Stars, Complete Bipartite Graphs, and the Exact Aspect-Ratio Negativity Collapse}}
+
+\author{Llu\'is Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{https://airr.science}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the exact asymptotic scaling of the Erbar--Maas entropic Ricci curvature $\kEM$ on weighted star graphs $(K_{1,n}, p)$, establish the exact positivity-to-negativity phase transition for generalized degree-ratio stars $S_{\gamma,p}$, and uncover a sharp normalization dichotomy on complete bipartite graphs $K_{m,n}$.
+
+First, for any weighted complete bipartite reversible Markov chain $(K_{m,n}, \pi_L, \pi_R)$ with spectral gap $\lambda_1 = 1$ and any symmetric positive differentiable $1$-homogeneous mean $\theta$, we derive an exact diagonal-plus-rank-one Bochner identity and its Fenchel--Rockafellar doubly-stochastic flow dual. When $\theta$ is concave, a five-line tangent-plane argument yields the universal lower bound $\kappa_\theta(K_{m,n}, \pi_L, \pi_R) \geq \frac{1}{2}\min(\pi_{L,\min}, \pi_{R,\min}) > 0$ (and $\kappa_\theta \geq 0$ on arbitrary continuous bipartite probability spaces).
+
+Second, specializing to weighted stars $(K_{1,n}, p)$ with minimum leaf weight $p_{\min} = \min_i p_i$ and one-variable diagonal excess $\ddiag(p) := \inf_{r>0}\frac{p r\theta_1(1,r)+\theta_2(1,r)}{2\theta(1,r)}$, we prove by purely elementary analysis the universal non-asymptotic bounds
+\[
+\frac{1}{2} + \frac{1}{3}\,\ddiag(p_{\min}) \;\leq\; \kEM(K_{1,n}, p) \;\leq\; \frac{1}{2} + \ddiag(p_{\min}) + p_{\min}
+\]
+for all $n \geq 2$ and all positive weights $p$, and refine the lower bound via an adaptive supporting line to obtain the exact two-term asymptotic law
+\begin{multline*}
+\kEM(K_{1,n}, p) \;=\; \frac{1}{2} + \frac{\sqrt{2}}{\sqrt{p_{\min}^{-1}\log(1/p_{\min})}} \\
+\times \left(1 - \frac{\log\bigl(\tfrac{1}{2}\log(1/p_{\min})\bigr) + 2}{2\log(1/p_{\min})} + O\!\left(\frac{\log^2\log(1/p_{\min})}{\log^2(1/p_{\min})}\right)\right).
+\end{multline*}
+This establishes an intermediate $\bigl(\sqrt{n\log n}\bigr)^{-1}$ diameter-$2$ universality class strictly separating entropic Ricci curvature on stars from both complete graphs ($\frac{1}{2} + \frac{1}{2\log n} + \cdots$) and Bakry--\'Emery curvature, which we prove collapses to $\kBE(K_{m,n}, Q_{\mathrm{RW}}) = \min(1, 2/\max(m,n)) \to 0$ (while Ollivier--Ricci vanishes identically). Every weighted star therefore satisfies the uniform modified log-Sobolev inequality $\alpha_{\mathrm{MLSI}}(K_{1,n},p) \geq 1 + \frac{2}{3}\ddiag(p_{\min}) > 1$ regardless of arbitrarily small leaf weights.
+
+Third, on uniform complete bipartite random walks $(K_{m,m}, Q_{\mathrm{RW}})$, we establish an exact $m = 5$ variational crossover between symmetric double-spike test densities ($\kdbl(m) = \frac{1}{2} + \frac{1+o(1)}{2\log m}$, strictly winning at $m \in \{3,4\}$) and three-state star lumping ($\kstar(1/m) = \frac{1}{2} + \frac{\sqrt{2}+o(1)}{\sqrt{m\log m}}$, strictly winning for all $m \geq 5$).
+
+Fourth, for unit-weight complete bipartite graphs $K_{m,n}$ ($1 \leq m \leq n$, $\gamma = n/m$, spectral gap $\lambda_1 = m$), we prove an exact finite-$(m,n)$ upper bound showing that $\kEM^{\mathrm{unit}}(K_{m,\lfloor\gamma m\rfloor})/m \leq \Phiunit(\gamma) + O(1/m)$ crosses zero at a unique transcendental critical aspect ratio $\gamma_c = 3.888281594292\ldots < 4$ (certified in one line by $\gamma_2 = \frac{\frac{1}{2}+\log 2}{1-\log 2} = 3.888337\ldots < 4$), with explicit rational pure-$\log 2$ negativity polynomials for $K_{1,6..9}$, $K_{2,10}$, and $K_{49,196}$.
+
+Fifth, for generalized degree-ratio stars $S_{\gamma, p}$ (hub rate $Q(0,v) = \gamma p_v$, leaf rate $Q(v,0) = 1$, unifying random-walk stars at $\gamma = 1$ and unit-weight $K_{1,n}$ at $\gamma = n$), we prove the sharp matching lower bound $\kEM(S_{\gamma,p}) > \Phiunit(\gamma) \geq 0$ for all $\gamma \in (0, \gamma_c]$ and all $p$ (purely analytically for $\gamma \in (0, 2]$, and via an analytic reduction to a single one-dimensional inequality on $[1,5]$ certified over $256$ subintervals for $\gamma \in (2, \gamma_c]$). Hence $\lim_{p_{\min}\to 0^+}\kEM(S_{\gamma,p}) = \Phiunit(\gamma)$ exactly, proving that $\gamma_c = 3.888281594292\ldots$ is the exact positivity-to-negativity phase-transition threshold and classifying the sign of unit-weight stars as strictly positive for $n \in \{1,2,3,4\}$ and strictly negative for all $n \geq 6$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Entropic Ricci curvature, Erbar--Maas curvature, weighted star graphs, complete bipartite graphs, degree-ratio phase transition, modified log-Sobolev inequality, Bakry--\'Emery curvature, Fenchel--Rockafellar duality.
+
+\noindent\textbf{MSC 2020:} 60J27, 49Q22, 05C81, 39B62, 53C21.
+
+\section{Introduction}
+\label{sec:intro}
+
+Synthetic Ricci curvature for finite Markov chains---formulated through coarse optimal transport by Ollivier~\cite{Ollivier2009} and Lin--Lu--Yau~\cite{LinLuYau2011}, through $\Gamma_2$-calculus by Bakry--\'Emery~\cite{BakryEmery1985} (see also~\cite{Schmuckenschlager1998,Cushing2020}), and through geodesic convexity of relative entropy along discrete $2$-Wasserstein paths by Erbar--Maas~\cite{ErbarMaas2012} and Mielke~\cite{Mielke2013} (building on Maas~\cite{Maas2011})---controls mixing, concentration, and functional inequalities on discrete spaces. In particular, an Erbar--Maas entropic Ricci curvature lower bound $\kEM \geq \kappa > 0$ implies the modified logarithmic Sobolev inequality $\alpha_{\mathrm{MLSI}} \geq 2\kappa$, the Talagrand transport-entropy inequality, the Poincar\'e spectral gap $\lambda_1 \geq \kappa$, and exact tensorization under Cartesian products~\cite{ErbarMaas2012,ErbarMaasTetali2015,FathiMaas2016}.
+
+Despite this broad utility, exact values and sharp asymptotics of $\kEM$ are known for very few graph families. For the complete graph $K_n$ with normalized simple random walk ($\lambda_1 = 1$), Erbar--Maas~\cite{ErbarMaas2012} and Mielke~\cite{Mielke2013} established $\kEM(K_n)/\lambda_1 \geq \frac{1}{2}$, and the exact value for all $n \geq 7$ was recently shown to equal the two-point Bernoulli curvature $\kappa_{\mathrm{Ber}}(1/n) = \frac{1}{2} + \frac{1}{2\log n} + \cdots$~\cite{Eriksson2026Johnson}, matching the sharp logarithmic scaling of the modified log-Sobolev constant of $K_n$~\cite{BobkovTetali2006,GaoQuastel2003}. By contrast, the entropic Ricci curvature of \emph{triangle-free} diameter-$2$ graphs---most notably star graphs $K_{1,n}$ and complete bipartite graphs $K_{m,n}$---has remained largely uncharacterized. On such graphs, Ollivier--Ricci curvature vanishes identically ($\kOR = 0$) because neighborhoods of adjacent vertices lie in opposite bipartition classes, and as we prove below, Bakry--\'Emery curvature collapses to zero like $2/\max(m,n)$.
+
+This paper resolves the entropic Ricci curvature of weighted star graphs $(K_{1,n}, p)$ and generalized degree-ratio stars $S_{\gamma,p}$ completely, and uncovers two sharp structural phenomena on complete bipartite graphs $K_{m,n}$: an exact $m=5$ variational crossover between double-spike and star-lumping test families under random-walk normalization, and a linear negativity collapse at the exact transcendental aspect ratio $\gamma_c = 3.888281594292\ldots < 4$ under unit-weight normalization.
+
+\subsection{Setup and Notation}
+
+Let $(V, Q, \pi)$ be a finite irreducible continuous-time Markov chain with transition rates $Q(x,y) \geq 0$ ($x \neq y$), generator $(Lf)(x) = \sum_{y} Q(x,y)(f(y)-f(x))$, and reversible probability distribution $\pi$ satisfying $\pi(x)Q(x,y) = \pi(y)Q(y,x)$. Let $\theta : \R_{>0}^2 \to \R_{>0}$ denote the logarithmic mean
+\[
+\theta(a,b) \;:=\; \frac{a-b}{\log a - \log b} \quad (a \neq b), \qquad \theta(a,a) := a,
+\]
+with partial derivatives $\theta_1(a,b) := \partial_a \theta(a,b)$ and $\theta_2(a,b) := \partial_b \theta(a,b) = \theta_1(b,a)$. Explicitly, for $r = b/a \neq 1$,
+\begin{equation}
+\label{eq:theta-derivs}
+\theta(1,r) = \frac{r-1}{\log r}, \qquad
+\theta_1(1,r) = \frac{r - 1 - \log r}{\log^2 r}, \qquad
+\theta_2(1,r) = \frac{\log r - 1 + r^{-1}}{\log^2 r},
+\end{equation}
+with $\theta(1,1) = 1$ and $\theta_1(1,1) = \theta_2(1,1) = \frac{1}{2}$. By Euler's theorem for $1$-homogeneous functions, $a\theta_1(a,b) + b\theta_2(a,b) = \theta(a,b)$ for all $a,b > 0$.
+
+Following Erbar--Maas~\cite{ErbarMaas2012}, for any positive density $\rho \in \R_{>0}^V$ (with respect to $\pi$) and potential $\psi \in \R^V$, define the discrete Wasserstein action and Bochner Hessian quadratic forms
+\begin{align}
+\calA(\rho,\psi) &\;:=\; \frac{1}{2}\sum_{x,y \in V} \pi(x) Q(x,y)\,\theta(\rho_x,\rho_y)\,(\psi_y-\psi_x)^2, \label{eq:def-A}\\
+\calB(\rho,\psi) &\;:=\; \frac{1}{2}\sum_{x,y \in V} \pi(x) Q(x,y)\,\theta(\rho_x,\rho_y)\,(\psi_y-\psi_x)\bigl((L\psi)_x - (L\psi)_y\bigr) \nonumber\\
+&\quad + \frac{1}{4}\sum_{x,y \in V} \pi(x) Q(x,y)\,\bigl(\theta_1(\rho_x,\rho_y)(L\rho)_x + \theta_2(\rho_x,\rho_y)(L\rho)_y\bigr)(\psi_y-\psi_x)^2. \label{eq:def-B}
+\end{align}
+The \emph{entropic Ricci curvature} of $(V,Q,\pi)$ is
+\[
+\kEM(V,Q,\pi) \;:=\; \inf_{\rho \in \R_{>0}^V}\;\inf_{\psi \notin \R\mathbf{1}}\;\frac{\calB(\rho,\psi)}{\calA(\rho,\psi)}.
+\]
+More generally, replacing the logarithmic mean by any symmetric, positive, continuously differentiable, $1$-homogeneous weight function $\theta$ in~\eqref{eq:def-A}--\eqref{eq:def-B} defines the generalized curvature $\kappa_\theta(V,Q,\pi)$ in the framework of Maas~\cite{Maas2011} and Mielke~\cite{Mielke2013}.
+
+We study three closely related Markov chain families on complete bipartite graphs $K_{m,n}$ ($V = L \sqcup R$, $|L|=m \geq 1$, $|R|=n \geq 1$):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Weighted random-walk normalization $(K_{m,n}, \pi_L, \pi_R)$:} Given positive probability vectors $\pi_L$ on $L$ and $\pi_R$ on $R$, set $Q(u,v) = \pi_R(v)$ ($u\in L, v\in R$) and $Q(v,u) = \pi_L(u)$ ($v\in R, u\in L$). The reversible stationary measure is $\pi|_L = \frac{1}{2}\pi_L$, $\pi|_R = \frac{1}{2}\pi_R$, and the nonzero eigenvalues of $-L$ are $1$ (multiplicity $m+n-2$) and $2$ (multiplicity $1$), so $\lambda_1 = 1$ whenever $m+n \geq 3$. The unweighted random walk $Q_{\mathrm{RW}}$ corresponds to uniform $\pi_L, \pi_R$, and a weighted star $(K_{1,n}, p)$ is the case $m=1$, $\pi_R = p$.
+\item \textbf{Unit-weight (combinatorial) normalization $(K_{m,n}, Q_{\mathrm{unit}})$:} Set $Q_{\mathrm{unit}}(x,y) = \mathbf{1}_{x\sim y}$, reversible with respect to uniform $\pi \equiv \frac{1}{m+n}$. For $1 \leq m \leq n$, the nonzero eigenvalues of $-L_{\mathrm{unit}}$ are $m$ (multiplicity $n-1$), $n$ (multiplicity $m-1$), and $m+n$ (multiplicity $1$), so $\lambda_1 = m$.
+\item \textbf{Generalized degree-ratio stars $S_{\gamma, p}$:} Given a hub $0$, $n \geq 2$ leaves with positive probability distribution $p = (p_1, \dots, p_n)$, and a degree-ratio parameter $\gamma > 0$, set $Q(0, v) = \gamma p_v$ and $Q(v, 0) = 1$, reversible with respect to $\pi(0) = \frac{1}{1+\gamma}$ and $\pi(v) = \frac{\gamma}{1+\gamma}p_v$. The nonzero eigenvalues of $-L$ are $1$ (multiplicity $n-1$) and $1+\gamma$ (multiplicity $1$), so $\lambda_1 = 1$. This family continuously interpolates between weighted random-walk stars ($\gamma = 1$) and unit-weight stars $K_{1,n}$ ($\gamma = n$, $p_v = 1/n$).
+\end{enumerate}
+
+\subsection{Main Results}
+
+Throughout, for $\rho = (\rho_L, \rho_R)$ and $\psi = (\psi_L, \psi_R)$, write $\bar\rho_L := \E_{\pi_L}[\rho_L]$, $\bar\rho_R := \E_{\pi_R}[\rho_R]$, $\bar\psi_L := \E_{\pi_L}[\psi_L]$, and $\bar\psi_R := \E_{\pi_R}[\psi_R]$.
+
+\begin{theorem}[Bipartite Bochner Identity, Doubly-Stochastic Flow Dual, and Universal Concavity Bound]
+\label{thm:bipartite-dual}
+Let $(K_{m,n}, \pi_L, \pi_R)$ be a weighted complete bipartite Markov chain and let $\theta : \R_{>0}^2 \to \R_{>0}$ be any symmetric, differentiable, $1$-homogeneous mean.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item \textup{(Exact diagonal + rank-one identity)} For all $\rho \in \R_{>0}^V$, $\psi \in \R^V$, and $\kappa \in \R$,
+\begin{equation}
+\label{eq:bipartite-bochner}
+2\bigl(\calB(\rho,\psi) - \kappa\calA(\rho,\psi)\bigr)
+= \E_{\pi_L \otimes \pi_R}\!\Bigl[W_\kappa(u,v)(\psi_v - \psi_u)^2\Bigr]
++ (\bar\psi_R - \bar\psi_L)\,\E_{\pi_L \otimes \pi_R}\!\Bigl[\theta(\rho_u,\rho_v)(\psi_v - \psi_u)\Bigr],
+\end{equation}
+where $W_\kappa(u,v) := (\frac{1}{2}-\kappa)\theta(\rho_u,\rho_v) + \frac{1}{2}\bigl(\theta_1(\rho_u,\rho_v)\bar\rho_R + \theta_2(\rho_u,\rho_v)\bar\rho_L\bigr)$.
+\item \textup{(Fenchel--Rockafellar doubly-stochastic flow dual)} Fix $\rho \in \R_{>0}^V$ and $\kappa \in \R$ such that $W_\kappa(u,v) > 0$ for all $(u,v) \in L \times R$. Then $\calB(\rho,\psi) \geq \kappa\calA(\rho,\psi)$ holds for all $\psi \in \R^V$ if and only if
+\begin{equation}
+\label{eq:flow-dual}
+\sup_{c \in \R}\;\sup_{\substack{f : L\times R \to \R \\ \E_{\pi_R}[f(u,V)]=c\;\forall u \\ \E_{\pi_L}[f(U,v)]=c\;\forall v}}
+\left\{\, c \;-\; \E_{\pi_L\otimes\pi_R}\!\left[\frac{\bigl(\theta(\rho_u,\rho_v) - f(u,v)\bigr)^2}{4\,W_\kappa(u,v)}\right]\right\} \;\geq\; 0.
+\end{equation}
+\item \textup{(Exact star Schur criterion)} When $m = 1$ (weighted star $(K_{1,n}, p)$ with center density $\rho_0 = 1$ and leaf densities $r \in \R_{>0}^n$, $\bar r = \E_p[R]$), every admissible flow $f$ is constant. For any fixed $r \in \R_{>0}^n$ with $W_\kappa(1, r_i; \bar r) > 0$ for all $i$, we have $\calB(\rho, \cdot) \geq \kappa\calA(\rho, \cdot)$ if and only if
+\begin{equation}
+\label{eq:star-schur}
+\inf_{t > 0}\;\E_p\!\left[\frac{\bigl(\theta(1,R) - t^2\bigr)^2}{t^2\,W_\kappa(1,R;\bar r)}\right] \;\leq\; 4,
+\qquad
+W_\kappa(1,r;\bar r) := \Bigl(\tfrac{1}{2}-\kappa\Bigr)\theta(1,r) + \tfrac{1}{2}\bigl(\bar r\,\theta_1(1,r) + \theta_2(1,r)\bigr).
+\end{equation}
+\item \textup{(Universal concavity bound)} Let $p_{\min} := \min\{\min_{u\in L} \pi_L(u),\, \min_{v\in R} \pi_R(v)\}$. If $\theta$ is concave on $\R_{>0}^2$, then
+\begin{equation}
+\label{eq:univ-concavity}
+\kappa_\theta(K_{m,n}, \pi_L, \pi_R) \;\geq\; \frac{p_{\min}}{2} \;>\; 0.
+\end{equation}
+More generally, on any continuous bipartite probability space $(L\sqcup R, \pi_L, \pi_R)$ (where $p_{\min} = 0$), $\kappa_\theta \geq 0$.
+\end{enumerate}
+\end{theorem}
+
+Specializing to the logarithmic mean on weighted stars $(K_{1,n}, p)$, define the one-variable \emph{diagonal star excess}
+\begin{equation}
+\label{eq:def-ddiag}
+\ddiag(p) \;:=\; \inf_{r > 0}\,\frac{p\,r\,\theta_1(1,r) + \theta_2(1,r)}{2\,\theta(1,r)}, \qquad p \in (0, \tfrac{1}{2}].
+\end{equation}
+
+\begin{theorem}[Weighted Stars and the Square-Root-Logarithmic Universality Class]
+\label{thm:star-main}
+Let $(K_{1,n}, p)$ be any weighted star graph with $n \geq 2$ leaves, positive leaf probability distribution $p = (p_1, \dots, p_n)$, and $p_{\min} := \min_{1 \leq i \leq n} p_i \in (0, \frac{1}{2}]$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item \textup{(Universal non-asymptotic bounds)} For every $n \geq 2$ and every positive weight vector $p$,
+\begin{equation}
+\label{eq:star-nonasymp}
+\frac{1}{2} + \frac{1}{3}\,\ddiag(p_{\min}) \;\leq\; \kEM(K_{1,n}, p) \;\leq\; \frac{1}{2} + \ddiag(p_{\min}) + p_{\min}.
+\end{equation}
+\item \textup{(Sharp asymptotic pinching across all logarithmic orders)} As $p_{\min} \to 0^+$,
+\begin{equation}
+\label{eq:star-pinch}
+\kEM(K_{1,n}, p) \;=\; \frac{1}{2} + \ddiag(p_{\min})\Bigl(1 + O\!\bigl(p_{\min}^{1/4}\log^{9/4}(1/p_{\min})\bigr)\Bigr).
+\end{equation}
+Explicitly, setting $\bar r_0 := 12\sqrt{2\,p_{\min}\log(1/p_{\min})}$, for every $p_{\min} \in (0, 10^{-16}]$ we have $\bar r_0 < 1.04 \times 10^{-6} < e^{-4}$ and
+\[
+\kEM(K_{1,n}, p) \;\geq\; \frac{1}{2} + \Bigl(1 - 2\sqrt{2}\,\sqrt{\bar r_0}\,\log^2(1/\bar r_0)\Bigr)\ddiag(p_{\min}),
+\]
+where the explicit prefactor exceeds $0.454 > \frac{1}{3}$ for all $p_{\min} \leq 10^{-16}$ and tends to $1$ as $p_{\min} \to 0^+$.
+\item \textup{(Exact two-term asymptotics of $\ddiag$)} As $p \to 0^+$ with $L := \log(1/p)$,
+\begin{equation}
+\label{eq:ddiag-asymp}
+\ddiag(p) \;=\; \sqrt{\frac{2p}{L}}\left(1 - \frac{\log(L/2) + 2}{2L} + O\!\left(\frac{\log^2 L}{L^2}\right)\right),
+\end{equation}
+and moreover $\ddiag(p) < \sqrt{2p/L}$ strictly for all $p \in (0, e^{-2})$.
+\item \textup{(Functional inequalities, tensorization, and continuous-leaf limit)} Every weighted star satisfies the uniform modified log-Sobolev inequality $\alpha_{\mathrm{MLSI}}(K_{1,n}, p) \geq 2\kEM(K_{1,n},p) \geq 1 + \frac{2}{3}\ddiag(p_{\min}) > 1$. For any Cartesian product $G = K_{1,n_1} \square \cdots \square K_{1,n_d}$ with product weights $p^{(1)}, \dots, p^{(d)}$ and generator $L_G = \sum_{j=1}^d L_j$,
+\[
+\kEM(G) \;=\; \min_{1 \leq j \leq d} \kEM(K_{1,n_j}, p^{(j)}) \;=\; \frac{1}{2} + \frac{\sqrt{2}+o(1)}{\sqrt{p_*^{-1}\log(1/p_*)}}, \qquad p_* := \min_j p^{(j)}_{\min}.
+\]
+For any continuous-leaf star $K_{1,\mu}$ with atomless leaf probability measure $\mu$ ($p_{\min} = 0$)---where $\calA(\rho,\psi)$ and $\calB(\rho,\psi)$ are defined by replacing finite expectations over $p$ in~\eqref{eq:bipartite-bochner} with $\E_\mu$ over measurable densities $\rho \in L^\infty(\mu)$ satisfying $\operatorname{ess\,inf}\rho > 0$ and potentials $\psi \in L^2(\mu)$---we have $\kEM(K_{1,\mu}) = \frac{1}{2}$ exactly, with strict inequality $\calB/\calA > \frac{1}{2}$ for every fixed such density $\rho$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:star-main} establishes a sharp diameter-$\leq 2$ universality trichotomy at unit spectral gap $\lambda_1 = 1$, summarized in Table~\ref{tab:trichotomy} and illustrated in Figure~\ref{fig:trichotomy}(a): whereas Bakry--\'Emery curvature collapses to $0$ like $2/n$ and Ollivier--Ricci vanishes identically, entropic Ricci curvature on stars remains strictly above $\frac{1}{2}$ in an intermediate $\bigl(\sqrt{n\log n}\bigr)^{-1}$ universality class.
+
+\begin{table}[htbp]
+\centering
+\caption{Curvature trichotomy for diameter-$\leq 2$ Markov chains normalized to spectral gap $\lambda_1 = 1$.}
+\label{tab:trichotomy}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Graph ($\lambda_1=1$) & $\kOR$ & Bakry--\'Emery $\kBE$ & Entropic Ricci $\kEM$ & Excess $>1/2$ \\
+\midrule
+Complete $K_n$ & $\frac{n}{n-1}\to 1$ & $\frac{1}{2} + \frac{1}{n-1}$ & $\frac{1}{2} + \frac{1}{2\log n} + \cdots$~\cite{Eriksson2026Johnson} & $(\log n)^{-1}$ \\
+Star $K_{1,n}$ (Thm.~\ref{thm:star-main}) & $0$ & $\frac{2}{n} \to 0$ (Thm.~\ref{thm:bipartite-rw}) & $\frac{1}{2} + \frac{\sqrt{2}+o(1)}{\sqrt{n\log n}}$ & $(n\log n)^{-1/2}$ \\
+$K_{m,n}$ ($m\leq n$) & $0$ & $\frac{2}{n} \to 0$ (Thm.~\ref{thm:bipartite-rw}) & $\in \bigl[\frac{1}{2n},\; \frac{1}{2}+\ddiag(\frac{1}{n})+\frac{1}{n}\bigr]$ & $\leq (n\log n)^{-1/2}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Next we analyze complete bipartite graphs $(K_{m,n}, Q_{\mathrm{RW}})$ with $m, n \geq 2$. Let $\kstar(p)$ denote the exact curvature of the three-state weighted star $(K_{1,2}, (p, 1-p))$ (equivalently the infimum of $\calB/\calA$ over single-spike densities on $(K_{1,n}, Q_{\mathrm{RW}})$ when $p = 1/n$), and let $\kdbl(m)$ denote the infimum of $\calB(\rho,\psi)/\calA(\rho,\psi)$ over all $\psi \in \R^{2m}\setminus\R\mathbf{1}$ and all symmetric double-spike densities $\rho_L = \rho_R = (r, 1, \dots, 1)$ ($r > 0$) on $(K_{m,m}, Q_{\mathrm{RW}})$.
+
+\begin{theorem}[Complete Bipartite Random Walks: Lumping, Exact $m = 5$ Variational Crossover, and Bakry--\'Emery Collapse]
+\label{thm:bipartite-rw}
+Let $(K_{m,n}, \pi_L, \pi_R)$ be a weighted complete bipartite Markov chain with $m, n \geq 1$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item \textup{(Markov lumping upper bound)} Setting $p_{\min} := \min(\pi_{L,\min}, \pi_{R,\min})$,
+\begin{equation}
+\label{eq:bipartite-lumping}
+\kEM(K_{m,n}, \pi_L, \pi_R) \;\leq\; \min\bigl(\kEM(K_{1,n}, \pi_R),\; \kEM(K_{1,m}, \pi_L)\bigr)
+\;\leq\; \frac{1}{2} + \ddiag(p_{\min}) + p_{\min}.
+\end{equation}
+\item \textup{(Exact $m = 5$ variational crossover between double-spike and star-lumping test families on $K_{m,m}$)} For uniform $K_{m,m}$, the full $2m$-dimensional Rayleigh quotient at any symmetric double-spike density $\rho_L = \rho_R = (r, 1, \dots, 1)$ attains its global minimum inside the $4$-dimensional $S_{m-1}\times S_{m-1}$-invariant subspace (all orthogonal modes satisfy $\lambda_\perp(m,r) > \kdbl(m)$), and comparing the two variational upper-bound families $\kdbl(m)$ and $\kstar(1/m)$ yields:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item At $m = 2$, $K_{2,2} = K_2 \square K_2$ satisfies $\kEM(K_{2,2}) = \kstar(\tfrac{1}{2}) = \kdbl(2) = 1$ exactly.
+\item At $m \in \{3, 4\}$, the symmetric double-spike family strictly beats star lumping:
+\begin{align*}
+\kdbl(3) &= 0.881678\ldots < 0.928902\ldots = \kstar(\tfrac{1}{3}), \\
+\kdbl(4) &= 0.837053\ldots < 0.858124\ldots = \kstar(\tfrac{1}{4}).
+\end{align*}
+\item At $m = 5$, star lumping overtakes the double-spike family, with $\kstar(\tfrac{1}{5}) = 0.808881\ldots < 0.810899\ldots = \kdbl(5)$, and asymptotically the two families separate into distinct universality classes:
+\begin{equation}
+\label{eq:dbl-asymp}
+\kdbl(m) \;=\; \frac{1}{2} + \frac{1 + o(1)}{2\log m}, \qquad \text{whereas} \qquad \kstar(1/m) \;=\; \frac{1}{2} + \frac{\sqrt{2} + o(1)}{\sqrt{m\log m}}.
+\end{equation}
+\end{itemize}
+\item \textup{(Exact Bakry--\'Emery collapse)} For all $m, n \geq 1$ with $m + n \geq 3$, the Bakry--\'Emery curvature of $(K_{m,n}, Q_{\mathrm{RW}})$ is
+\begin{equation}
+\label{eq:be-exact}
+\kBE(K_{m,n}, Q_{\mathrm{RW}}) \;=\; \min\!\left(1,\; \frac{2}{\max(m,n)}\right).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Next we consider the \emph{unit-weight} (combinatorial) generator $Q_{\mathrm{unit}}(x,y) = \mathbf{1}_{x\sim y}$ on $K_{m,n}$ ($1 \leq m \leq n$, aspect ratio $\gamma := n/m \geq 1$, spectral gap $\lambda_1 = m$). In contrast to the uniformly positive random-walk curvature, degree heterogeneity triggers a linear negativity collapse at an exact transcendental aspect ratio strictly below~$4$.
+
+\begin{theorem}[Aspect-Ratio Negativity Collapse of Unit-Weight $K_{m,n}$]
+\label{thm:unit-collapse}
+Consider the unit-weight Markov chain $(K_{m,n}, Q_{\mathrm{unit}})$ with $1 \leq m \leq n$, $n \geq 2$, and aspect ratio $\gamma = n/m \geq 1$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item \textup{(Exact finite-$(m,n)$ one-line upper bound)} For every $m \geq 1$, $n \geq 2$, and every $r > 0$,
+\begin{equation}
+\label{eq:unit-finite-ub}
+\frac{\kEM^{\mathrm{unit}}(K_{m,n})}{m} \;\leq\; \frac{1}{2} + \frac{(1-\gamma)\theta_1(1,r) + \theta_2(1,r)}{2\,\theta(1,r)} + \frac{1}{m}\left(1 + \frac{r\,\theta_1(1,r)}{2\,\theta(1,r)}\right).
+\end{equation}
+In particular, setting $r = 1$ yields the logarithm-free bound
+\begin{equation}
+\label{eq:unit-r1}
+\kEM^{\mathrm{unit}}(K_{m,n}) \;\leq\; m + \frac{5}{4} - \frac{n}{4},
+\end{equation}
+which is strictly negative for all $n \geq 4m + 6$.
+\item \textup{(Exact transcendental critical aspect ratio $\gamma_c < 4$ and global uniqueness)} Define
+\begin{gather*}
+\Phi_r(\gamma) \;:=\; \frac{1}{2} + \frac{(1-\gamma)\theta_1(1,r) + \theta_2(1,r)}{2\,\theta(1,r)}, \\
+\Phiunit(\gamma) \;:=\; \inf_{r > 0} \Phi_r(\gamma), \qquad
+G(r) \;:=\; 1 + \frac{\theta(1,r) + \theta_2(1,r)}{\theta_1(1,r)}.
+\end{gather*}
+Then $\Phiunit(\gamma)$ is strictly decreasing and crosses zero at the unique critical aspect ratio
+\begin{equation}
+\label{eq:gamma-c}
+\gamma_c \;=\; \min_{r > 0} G(r) \;=\; 3.8882815942916023681556\ldots \;\in\; (3, 4),
+\end{equation}
+attained at a unique global minimizer $r_c = 2.0336294493633222535884\ldots \in (2, 3)$. For every fixed $\gamma > \gamma_c$, $\Phiunit(\gamma) < 0$ and $\kEM^{\mathrm{unit}}(K_{m, \lfloor \gamma m \rfloor}) \leq \Phiunit(\gamma)\,m + O(1) \to -\infty$ linearly as $m \to \infty$.
+\item \textup{(Closed-form $r = 2$ witness and explicit pure-$\log 2$ negativity certificates)} Evaluating~\eqref{eq:unit-finite-ub} at $r = 2$ gives
+\begin{equation}
+\label{eq:unit-r2}
+\gamma_c \;\leq\; \gamma_2 \;:=\; \frac{\frac{1}{2} + \log 2}{1 - \log 2} \;=\; 3.8883370299063941818969\ldots \;<\; 4,
+\end{equation}
+and for all $m \geq 1, n \geq 2$,
+\[
+\frac{\kEM^{\mathrm{unit}}(K_{m,n})}{m} \;\leq\; \frac{1 - \log 2}{2\log 2}(\gamma_2 - \gamma) + \frac{1}{m\log 2}.
+\]
+In particular, $\kEM^{\mathrm{unit}}(K_{m,4m}) < 0$ for all $m \geq 59$ and $\kEM^{\mathrm{unit}}(K_{m,5m}) < 0$ for all $m \geq 6$ directly from~\eqref{eq:unit-r2}. Moreover, testing explicit rational $3$-state witnesses with $r \in \{1, 2\}$, $s = 2^{-k}$, and rational potential $y$ reduces negativity of $\calB(\rho,\psi)$ to explicit rational polynomials in $\log 2$ alone (Table~\ref{tab:log2-witnesses}), proving strictly negative curvature for $K_{1,6}, K_{1,7}, K_{1,8}, K_{1,9}$, $K_{2,10}$, and $K_{49,196}$ (using only $\frac{693147}{10^6} < \log 2 < \frac{693148}{10^6}$).
+\end{enumerate}
+\end{theorem}
+
+Finally, we prove that $\Phiunit(\gamma)$ is not merely an upper bound: for all generalized degree-ratio stars $S_{\gamma,p}$, it is the \emph{exact} curvature limit throughout the entire non-negative phase $\gamma \in (0, \gamma_c]$, proving that $\gamma_c = 3.888281594292\ldots$ is the exact positivity-to-negativity phase-transition threshold and classifying the sign of unit-weight stars $K_{1,n}$.
+
+\begin{theorem}[Exact Curvature and Exact Phase Transition of Generalized Degree-Ratio Stars]
+\label{thm:degree-ratio-stars}
+Let $S_{\gamma, p}$ be a generalized degree-ratio star with degree ratio $\gamma > 0$, $n \geq 2$ leaves, and positive leaf probability vector $p = (p_1, \dots, p_n)$ with $p_{\min} := \min_i p_i$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item \textup{(Exact global lower bound and exact limit on $(0, \gamma_c]$)} For every $\gamma \in (0, \gamma_c]$ and every finite positive leaf distribution $p$,
+\begin{equation}
+\label{eq:deg-ratio-sandwich}
+\Phiunit(\gamma) \;<\; \kEM(S_{\gamma, p}) \;\leq\; \inf_{r > 0}\!\left[\Phi_r(\gamma) + \frac{\gamma p_{\min}\,r\,\theta_1(1,r)}{2\,\theta(1,r)}\right] + \gamma p_{\min}.
+\end{equation}
+In particular, $\kEM(S_{\gamma, p}) > 0$ for all $\gamma \in (0, \gamma_c]$ and all finite $p$, and
+\begin{equation}
+\label{eq:deg-ratio-limit}
+\lim_{p_{\min} \to 0^+} \kEM(S_{\gamma, p}) \;=\; \Phiunit(\gamma) \qquad \text{for every } \gamma \in (0, \gamma_c].
+\end{equation}
+On any continuous-leaf star $S_{\gamma, \mu}$ with atomless probability measure $\mu$, we have $\kEM(S_{\gamma,\mu}) = \Phiunit(\gamma) > 0$ for $\gamma \in (0, \gamma_c)$, $\kEM(S_{\gamma_c, \mu}) = 0$, and $\kEM(S_{\gamma, \mu}) \leq \Phiunit(\gamma) < 0$ for all $\gamma > \gamma_c$. Thus $\gamma_c = 3.888281594292\ldots$ is the exact positivity-to-negativity phase-transition threshold of degree-ratio stars.
+\item \textup{(Sign classification of unit-weight stars $K_{1,n}$)} For unit-weight star graphs $(K_{1,n}, Q_{\mathrm{unit}})$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item $\kEM^{\mathrm{unit}}(K_{1,n}) > 0$ for all $n \in \{1, 2, 3, 4\}$;
+\item $\kEM^{\mathrm{unit}}(K_{1,n}) < 0$ for all $n \geq 6$.
+\end{itemize}
+\textup{(The sole remaining finite star $K_{1,5}$ is numerically positive, with $\kEM^{\mathrm{unit}}(K_{1,5}) \approx +0.1286$.)}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope of Analytical vs.\ Interval and Formal Verification]
+\label{rem:verification-scope}
+Theorems~\ref{thm:bipartite-dual}, \ref{thm:star-main}, \ref{thm:bipartite-rw}, \ref{thm:unit-collapse} (including all six rational pure-$\log 2$ negativity polynomials in Table~\ref{tab:log2-witnesses}), and Theorem~\ref{thm:degree-ratio-stars}(i) for $\gamma \in (0, 2]$ (including $K_{1,2}$ in Part~(ii)) are proved completely by elementary hand-checkable analytical arguments with zero computer assistance. For Theorem~\ref{thm:degree-ratio-stars}(i) on the remaining parameter window $\gamma \in (2, \gamma_c]$ (and hence for $n = 3, 4$ in Part~(ii) via $\gamma_c \in (3.888, 3.889)$), Section~\ref{sec:degree-ratio} reduces the entire multidimensional variational inequality analytically to a single explicit one-dimensional transcendental inequality $F(x) > 0$ on $[1, 5]$ (with an elementary two-line analytic proof on $[5, \infty)$ and exact vanishing on $(0, 1]$), which is certified across $256$ uniform subintervals at $160$-digit interval arithmetic ($\min_{x\in[1,5]} F(x) \geq 0.01583 > 0$, runtime $< 0.8\,\mathrm{s}$).
+
+The companion repository provides two independent reproducibility artifacts: (a) a standalone \texttt{Init}-only Lean~4.36.0 kernel (\texttt{lean/Core.lean}, compiled with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{Classical.choice}) auditing $30$ theorems covering exact Fenchel--Rockafellar square completion, all-$n$ integer inductions for Lemmas~\ref{lem:I1}, \ref{lem:I4}, and~\ref{lem:D-series}, the three disjoint AM--GM factorial inequalities, all rational $r=1, r=2$, and pure-$\log 2$ negativity certificates of Theorem~\ref{thm:unit-collapse}, the Bakry--\'Emery collapse identity, and the concavity-case algebra (transcendental real analysis of $\log/\exp$ is carried out analytically in the text rather than imported from Mathlib); and (b) an AST-audited zero-float $160$-digit \texttt{mpmath.iv} certifier verifying $F(x) > 0$ on $[1,5]$, all decimal enclosures, Table~\ref{tab:kmm}, and Table~\ref{tab:log2-witnesses}.
+\end{remark}
+
+\section{Bipartite Bochner Identity, Dual Flow Theorem, and Universal Concavity}
+\label{sec:dual}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bipartite-dual}]
+\textbf{Part (i).} For any $u \in L$ and $v \in R$, the stationary edge weight is $\pi(u)Q(u,v) = \pi(v)Q(v,u) = \frac{1}{2}\pi_L(u)\pi_R(v)$. Since each undirected edge $\{u,v\}$ appears twice in~\eqref{eq:def-A},
+\[
+\calA(\rho,\psi) \;=\; \frac{1}{2}\sum_{u \in L, v \in R} \pi_L(u)\pi_R(v)\,\theta(\rho_u,\rho_v)\,(\psi_v-\psi_u)^2
+\;=\; \frac{1}{2}\E_{\pi_L\otimes\pi_R}\!\bigl[\theta(\rho_u,\rho_v)(\psi_v-\psi_u)^2\bigr].
+\]
+For the generator $L$, we have $(Lf)(u) = \bar f_R - f_u$ ($u\in L$) and $(Lf)(v) = \bar f_L - f_v$ ($v\in R$). Therefore:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item For the first sum in~\eqref{eq:def-B}, on every edge $(u,v)$,
+\begin{align*}
+(\psi_v - \psi_u)\bigl((L\psi)_u - (L\psi)_v\bigr)
+&= (\psi_v - \psi_u)\bigl((\bar\psi_R - \bar\psi_L) + (\psi_v - \psi_u)\bigr) \\
+&= (\psi_v - \psi_u)^2 + (\bar\psi_R - \bar\psi_L)(\psi_v - \psi_u).
+\end{align*}
+Summing both orientations of $\{u,v\}$ contributes $\frac{1}{2}\E[\theta(\psi_v-\psi_u)^2] + \frac{1}{2}(\bar\psi_R-\bar\psi_L)\E[\theta(\psi_v-\psi_u)]$.
+\item For the second sum in~\eqref{eq:def-B}, using $(L\rho)_u = \bar\rho_R - \rho_u$, $(L\rho)_v = \bar\rho_L - \rho_v$, and Euler's $1$-homogeneity identity $\rho_u\theta_1(\rho_u,\rho_v) + \rho_v\theta_2(\rho_u,\rho_v) = \theta(\rho_u,\rho_v)$,
+\[
+\theta_1(\rho_u,\rho_v)(L\rho)_u + \theta_2(\rho_u,\rho_v)(L\rho)_v
+= \theta_1(\rho_u,\rho_v)\bar\rho_R + \theta_2(\rho_u,\rho_v)\bar\rho_L - \theta(\rho_u,\rho_v).
+\]
+Summing both orientations of $\{u,v\}$ with the factor $\frac{1}{4}\cdot 2 \cdot \frac{1}{2} = \frac{1}{4}$ adds $\frac{1}{4}\E[(\theta_1\bar\rho_R + \theta_2\bar\rho_L - \theta)(\psi_v-\psi_u)^2]$.
+\end{enumerate}
+Adding both contributions, subtracting $\kappa\calA(\rho,\psi) = \frac{\kappa}{2}\E[\theta(\psi_v-\psi_u)^2]$, and multiplying by $2$ yields~\eqref{eq:bipartite-bochner}.
+
+\medskip
+\noindent\textbf{Part (ii).} Fix $\rho \in \R_{>0}^V$ and $\kappa \in \R$ with $W_\kappa(u,v) > 0$ on $L \times R$. Whenever $\bar\psi_R = \bar\psi_L$, the rank-one cross-term in~\eqref{eq:bipartite-bochner} vanishes and $2(\calB - \kappa\calA) = \E[W_\kappa(\psi_v-\psi_u)^2] \geq 0$ automatically. Whenever $\bar\psi_R \neq \bar\psi_L$, shifting $\psi$ by $-\bar\psi_L$ and rescaling by $(\bar\psi_R - \bar\psi_L)^{-1}$ reduces non-negativity of~\eqref{eq:bipartite-bochner} identically to the strictly convex quadratic program
+\begin{equation}
+\label{eq:primal-qp}
+\inf_{\substack{\psi_L \in \R^m,\; \psi_R \in \R^n \\ \E_{\pi_L}[\psi_L]=0,\;\E_{\pi_R}[\psi_R]=1}}
+\E_{\pi_L\otimes\pi_R}\!\Bigl[W_\kappa(u,v)(\psi_v - \psi_u)^2 + \theta(\rho_u,\rho_v)(\psi_v - \psi_u)\Bigr] \;\geq\; 0.
+\end{equation}
+Introduce auxiliary edge variables $d_{uv} \in \R$ constrained by $d_{uv} = \psi_v - \psi_u$ with Lagrange multipliers $f(u,v)$ weighted by $\pi_L(u)\pi_R(v)$:
+\[
+\mathcal{L}(d, \psi; f) \;:=\; \E_{\pi_L\otimes\pi_R}\!\Bigl[W_\kappa(u,v) d_{uv}^2 + \bigl(\theta(\rho_u,\rho_v) - f(u,v)\bigr)d_{uv} + f(u,v)(\psi_v - \psi_u)\Bigr].
+\]
+Because the primal objective is strictly convex in $d$ and all constraints are affine with nonempty feasible set ($\psi_L \equiv 0$, $\psi_R \equiv 1$, $d \equiv 1$), strong Fenchel--Rockafellar duality holds: the infimum in~\eqref{eq:primal-qp} equals $\sup_f \inf_{d,\,\E_L[\psi_L]=0,\,\E_R[\psi_R]=1} \mathcal{L}(d,\psi;f)$. Evaluating the inner infimum:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item The linear term $\E[f(u,v)(\psi_v-\psi_u)] = \E_{\pi_R}[\psi_v\,\E_{\pi_L}[f(U,v)]] - \E_{\pi_L}[\psi_u\,\E_{\pi_R}[f(u,V)]]$ is bounded below on $\{\E_L[\psi_L]=0, \E_R[\psi_R]=1\}$ if and only if $\E_{\pi_L}[f(U,v)]$ is independent of $v$ and $\E_{\pi_R}[f(u,V)]$ is independent of $u$. Taking expectations over the remaining coordinate forces both constants to equal the common mean $c := \E_{\pi_L\otimes\pi_R}[f]$, in which case $\E[f(u,v)(\psi_v-\psi_u)] \equiv c\cdot 1 - c\cdot 0 = c$.
+\item Completing the square pointwise in $d_{uv}$ yields
+\[
+\inf_{d_{uv} \in \R}\bigl(W_\kappa(u,v)d_{uv}^2 + (\theta_{uv} - f(u,v))d_{uv}\bigr)
+= -\frac{(\theta_{uv} - f(u,v))^2}{4\,W_\kappa(u,v)}.
+\]
+\end{itemize}
+Combining both evaluations yields~\eqref{eq:flow-dual}.
+
+\medskip
+\noindent\textbf{Part (iii).} When $m = 1$ ($L = \{0\}$), the constraint $\E_{\pi_L}[f(U, v)] = c$ reads $f(0, v) = c$ for every $v \in R$, forcing $f \equiv c$ to be constant. Any $c \leq 0$ makes $c - \E[(\theta - c)^2/(4W_\kappa)] < 0$ (since $\theta > 0$), so the supremum over $c \in \R$ is attained on $c = t^2 > 0$. Dividing $t^2 - \E_p[(\theta(1,R)-t^2)^2 / (4W_\kappa)] \geq 0$ by $t^2/4 > 0$ yields~\eqref{eq:star-schur}.
+
+\medskip
+\noindent\textbf{Part (iv).} Assume $\theta : \R_{>0}^2 \to \R_{>0}$ is symmetric, differentiable, $1$-homogeneous, and concave. By scale invariance of $\calB/\calA$ in $\rho$, normalize $\bar\rho_L = 1$ and write $s := \bar\rho_R > 0$, $a_u := \rho_u$, $b_v := \rho_v / s$, so that $\E_{\pi_L}[a] = \E_{\pi_R}[b] = 1$. Concavity of $\theta$ together with Euler's identity $x\theta_1(x,y) + y\theta_2(x,y) = \theta(x,y)$ gives two pointwise tangent-plane inequalities valid for all $a, b, s > 0$:
+\begin{align}
+s\,\theta_1(a, sb) + \theta_2(a, sb)
+&= \theta(a,sb) + (s - a)\theta_1(a,sb) + (1 - sb)\theta_2(a,sb) \;\geq\; \theta(s, 1) \;=\; \theta(1, s), \label{eq:concav-1}\\
+\theta_1(1, s)\,a + s\,\theta_2(1, s)\,b
+&= \theta(1,s) + (a - 1)\theta_1(1,s) + (sb - s)\theta_2(1,s) \;\geq\; \theta(a, sb). \label{eq:concav-2}
+\end{align}
+If $m = n = 1$ ($K_2$, $p_{\min} = 1$), then~\eqref{eq:bipartite-bochner} with $\psi_1 - \psi_0 = \bar\psi_R - \bar\psi_L$ gives $\calB/\calA = \frac{3}{2} + \frac{s\theta_1(1,s)+\theta_2(1,s)}{2\theta(1,s)} \geq 2 > \frac{1}{2}$ by~\eqref{eq:concav-1}. Assume now $m + n \geq 3$, so $p_{\min} \leq \frac{1}{2}$ and $\kappa := p_{\min}/2 \leq \frac{1}{4}$. Since $a_u \leq p_{\min}^{-1}$ and $b_v \leq p_{\min}^{-1}$ for every $(u,v)$, coordinatewise monotonicity (which follows from positivity and concavity on $\R_{>0}^2$) and $1$-homogeneity of $\theta$ imply
+\begin{equation}
+\label{eq:theta-pmin-cap}
+\theta(a_u, s b_v) \;\leq\; \theta(p_{\min}^{-1}, s p_{\min}^{-1}) \;=\; p_{\min}^{-1}\,\theta(1, s).
+\end{equation}
+Test the constant flow $f(u,v) \equiv c := \theta(1,s)$ in~\eqref{eq:flow-dual}, and introduce the positive linear envelope
+\[
+L(a, b) \;:=\; 2\,\theta(1,s) + 2\bigl(\theta_1(1,s)\,a + s\,\theta_2(1,s)\,b\bigr).
+\]
+By Euler's identity, $\E_{\pi_L\otimes\pi_R}[L(a_U, b_V)] = 2\theta(1,s) + 2(\theta_1(1,s) + s\theta_2(1,s)) = 4c$. Note that $W_{p_{\min}/2}(u,v) = (\frac{1}{2}-\frac{p_{\min}}{2})\theta(a_u,sb_v) + \frac{1}{2}(s\theta_1(a_u,sb_v)+\theta_2(a_u,sb_v)) > 0$ everywhere. We verify pointwise for every $(u,v) \in L\times R$ that
+\begin{equation}
+\label{eq:concav-pointwise}
+\frac{\bigl(\theta(a_u, s b_v) - c\bigr)^2}{L(a_u, b_v)} \;<\; W_{p_{\min}/2}(u,v).
+\end{equation}
+Indeed:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item If $\theta(a_u, s b_v) \geq c = \theta(1,s)$, then $0 \leq \theta - c < \theta$ and $L > 2(\theta_1(1,s)a_u + s\theta_2(1,s)b_v) \geq 2\theta$ by~\eqref{eq:concav-2}, while~\eqref{eq:concav-1} and~\eqref{eq:theta-pmin-cap} give $\frac{1}{2}(s\theta_1 + \theta_2) \geq \frac{1}{2}\theta(1,s) \geq \frac{p_{\min}}{2}\theta$. Hence
+\[
+\frac{(\theta - c)^2}{L} \;<\; \frac{\theta^2}{2\theta} \;=\; \frac{1}{2}\theta
+\;=\; \Bigl(\frac{1}{2} - \frac{p_{\min}}{2}\Bigr)\theta + \frac{p_{\min}}{2}\theta \;\leq\; W_{p_{\min}/2}(u,v).
+\]
+\item If $\theta(a_u, s b_v) < c = \theta(1,s)$, then $0 < c - \theta < c$ and $L > 2c$, while $\frac{1}{2} - \frac{p_{\min}}{2} \geq \frac{1}{4} > 0$ and~\eqref{eq:concav-1} give
+\[
+\frac{(c - \theta)^2}{L} \;<\; \frac{c^2}{2c} \;=\; \frac{1}{2}\theta(1,s) \;\leq\; \frac{1}{2}(s\theta_1 + \theta_2) \;<\; W_{p_{\min}/2}(u,v).
+\]
+\end{itemize}
+Dividing~\eqref{eq:concav-pointwise} by $4 W_{p_{\min}/2} > 0$ and taking $\E_{\pi_L\otimes\pi_R}$ yields $\E[(\theta - c)^2/(4W_{p_{\min}/2})] < \frac{1}{4}\E[L] = c$, so~\eqref{eq:flow-dual} holds strictly at $\kappa = p_{\min}/2$. On an arbitrary bipartite probability space without atoms ($p_{\min} = 0$), the identical two cases with $p_{\min} = 0$ yield $W_0 > (\theta - c)^2/L$ pointwise, proving $\kappa_\theta \geq 0$.
+\end{proof}
+
+\section{Weighted Stars and the Square-Root-Logarithmic Universality Class}
+\label{sec:stars}
+
+We first prove three elementary calculus lemmas for the logarithmic mean.
+
+\begin{lemma}[One-Line Upper-Tail Inequality]
+\label{lem:upper-tail}
+For every $r \geq 1$, $(\theta(1,r) - 1)^2 \leq r\,\theta_1(1,r)$, with strict inequality for all $r > 1$.
+\end{lemma}
+\begin{proof}
+At $r = 1$ both sides give $0 \leq \frac{1}{2}$. For $r = e^x$ with $x > 0$,~\eqref{eq:theta-derivs} yields $\theta(1,e^x) - 1 = \frac{e^x - 1 - x}{x}$ and $e^x \theta_1(1,e^x) = \frac{e^x(e^x - 1 - x)}{x^2}$. Since $0 < e^x - 1 - x < e^x$,
+\[
+\bigl(\theta(1,e^x) - 1\bigr)^2 = \frac{(e^x - 1 - x)^2}{x^2} \;<\; \frac{e^x(e^x - 1 - x)}{x^2} = e^x\,\theta_1(1,e^x). \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Disjoint AM--GM Lower-Tail Inequality]
+\label{lem:I1}
+For every $r \in (0, 1]$, $(1 - \theta(1,r))^2 < \frac{1}{3}\,\theta_2(1,r)$.
+\textup{(The sharp supremum of $(1-\theta(1,r))^2/\theta_2(1,r)$ on $(0,1]$ is $0.29512864\ldots < \frac{1}{3}$, attained at $r \approx 0.1166$.)}
+\end{lemma}
+\begin{proof}
+At $r = 1$ the inequality is $0 < \frac{1}{6}$. For $r = e^{-x}$ with $x > 0$, we have $\theta(1, e^{-x}) = \frac{1 - e^{-x}}{x}$ and $\theta_2(1, e^{-x}) = \frac{e^x - 1 - x}{x^2}$, so the claim is equivalent to $g(x) := e^x - 1 - x - 3(x - 1 + e^{-x})^2 > 0$. Multiply by $e^{2x} > 0$:
+\[
+h(x) \;:=\; e^{2x} g(x) \;=\; e^{3x} - (3x^2 - 5x + 4)e^{2x} - 6(x - 1)e^x - 3 \;=\; \sum_{n=2}^{\infty} \frac{a_n}{n!}\,x^n,
+\]
+where direct Maclaurin expansion gives $a_0 = a_1 = 0$ and, for every $n \geq 2$,
+\[
+a_n \;=\; 3^n - 2^{n-2}(3n^2 - 13n + 16) + 6 - 6n.
+\]
+The first ten nonzero coefficients are
+\begin{gather*}
+a_2 = 1,\;\; a_3 = 7,\;\; a_4 = 15,\;\; a_5 = 11,\;\; a_6 = -37, \\
+a_7 = -153,\;\; a_8 = -137,\;\; a_9 = 1459,\;\; a_{10} = 11379,\;\; a_{11} = 56255.
+\end{gather*}
+We claim $a_n > 0$ for all $n \geq 9$. At $n = 9$, $a_9 = 1459 > 0$. For the induction step from $n \geq 9$ to $n+1$, write $P_n := 3n^2 - 13n + 16 > 0$; multiplying the induction hypothesis $3^n > 2^{n-2} P_n + 6n - 6$ by $3$ yields
+\[
+3^{n+1} > 2^{n-1}\bigl(\tfrac{3}{2}P_n\bigr) + 18n - 18 > 2^{n-1} P_{n+1} + 6(n+1) - 6,
+\]
+since $3P_n - 2P_{n+1} = 3n^2 - 25n + 36 = n(3n-25)+36 \geq 54 > 0$ and $18n - 18 > 6n$ for all $n \geq 9$.
+
+Thus only $n \in \{6, 7, 8\}$ carry negative coefficients. Writing $c_n := a_n / n!$, we dominate them using \emph{disjoint} positive pairs via ordinary two-term AM--GM ($A + B \geq 2\sqrt{AB}$):
+\begin{align*}
+c_3 x^3 + c_9 x^9 &\;\geq\; 2\sqrt{c_3 c_9}\,x^6 \;>\; |c_6|\,x^6
+\quad\Longleftrightarrow\quad 4\cdot 7\cdot 1459\,(6!)^2 > 37^2\cdot 3!\cdot 9!, \\
+c_4 x^4 + c_{10} x^{10} &\;\geq\; 2\sqrt{c_4 c_{10}}\,x^7 \;>\; |c_7|\,x^7
+\quad\Longleftrightarrow\quad 4\cdot 15\cdot 11379\,(7!)^2 > 153^2\cdot 4!\cdot 10!, \\
+c_5 x^5 + c_{11} x^{11} &\;\geq\; 2\sqrt{c_5 c_{11}}\,x^8 \;>\; |c_8|\,x^8
+\quad\Longleftrightarrow\quad 4\cdot 11\cdot 56255\,(8!)^2 > 137^2\cdot 5!\cdot 11!.
+\end{align*}
+All three integer inequalities hold by wide margins (ratios $7.10$, $8.51$, and $44.7$, formally verified by \texttt{decide} in \texttt{lean/Core.lean}). Dropping all remaining positive terms ($n \geq 12$) gives $h(x) > \frac{1}{2}x^2 > 0$ for every $x > 0$.
+\end{proof}
+
+\begin{lemma}[Elementary Lower Bounds on $\theta_2(1,r)$]
+\label{lem:theta2-bounds}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item For every $r \geq 1$, $r\,\theta_2(1,r) \geq \frac{1}{2 + \log r}$.
+\item For every $r \in (0, 1]$, $\theta_2(1,r) \geq \frac{1}{2}$; and for every $r \in (0, e^{-2}]$, $\theta_2(1,r) \geq \frac{1}{2 r \log^2(1/r)}$.
+\item For every $\bar r \in (0, e^{-2}]$ and every $r \in (0, 1]$,
+\begin{equation}
+\label{eq:case-C-bound}
+\frac{1}{\sqrt{2\bar r}\,\bigl(1 + 3r/\bar r\bigr)\,\theta_2(1,r)} \;\leq\; \sqrt{2}\,\sqrt{\bar r}\,\log^2(1/\bar r).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Writing $x = \log r \geq 0$, $r\theta_2(1,r) = \frac{x - 1 + e^{-x}}{x^2} \geq \frac{1}{2+x}$ is equivalent to $\varphi(x) := (x+2)e^{-x} - (2-x) \geq 0$. Indeed $\varphi(0) = 0$ and $\varphi'(x) = 1 - (x+1)e^{-x} \geq 0$ since $e^x \geq 1 + x$.
+
+\noindent (ii) For $r = e^{-x}$ ($x > 0$), $\theta_2(1, e^{-x}) = \frac{e^x - 1 - x}{x^2} \geq \frac{1}{2}$ since $e^x \geq 1 + x + \frac{x^2}{2}$. For $x \geq 2$, $\psi(x) := \frac{1}{2}e^x - 1 - x$ satisfies $\psi(2) = \frac{1}{2}e^2 - 3 > 0$ and $\psi'(x) = \frac{1}{2}e^x - 1 > 0$, so $e^x - 1 - x \geq \frac{1}{2}e^x$, giving $\theta_2(1, r) \geq \frac{1}{2 r \log^2(1/r)}$.
+
+\noindent (iii) Fix $\bar r \in (0, e^{-2}]$ and let $Q(r)$ denote the left-hand side of~\eqref{eq:case-C-bound}.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item If $r \in [e^{-2}, 1]$, then $\theta_2(1,r) \geq \frac{1}{2}$ and $1 + 3r/\bar r > 3 e^{-2}/\bar r$, so $Q(r) < \frac{2 e^2}{3\sqrt{2}}\sqrt{\bar r} < 4\sqrt{2}\sqrt{\bar r} \leq \sqrt{2}\sqrt{\bar r}\log^2(1/\bar r)$ (as $\log(1/\bar r) \geq 2$ and $e^2 < 12$).
+\item If $r \in [\bar r, e^{-2}]$, then $1 + 3r/\bar r > 3r/\bar r$ and $\theta_2(1,r) \geq \frac{1}{2 r\log^2(1/r)} \geq \frac{1}{2 r \log^2(1/\bar r)}$, so $Q(r) < \frac{\sqrt{2}}{3}\sqrt{\bar r}\log^2(1/\bar r) < \sqrt{2}\sqrt{\bar r}\log^2(1/\bar r)$.
+\item If $r \in (0, \bar r]$, then $1 + 3r/\bar r > 1$ and $u \mapsto u\log^2(1/u)$ is strictly increasing on $(0, e^{-2}]$ (derivative $\log(1/u)(\log(1/u)-2) \geq 0$), so $r\log^2(1/r) \leq \bar r\log^2(1/\bar r)$ and hence $Q(r) < \frac{2\bar r\log^2(1/\bar r)}{\sqrt{2\bar r}} = \sqrt{2}\sqrt{\bar r}\log^2(1/\bar r)$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:star-main}]
+\textbf{Part (i): Upper bound.} Let $i_* \in \{1, \dots, n\}$ achieve $p_{i_*} = p_{\min}$. Fix any $r > 0$ and test the three-state density $\rho_0 = 1$, $\rho_{i_*} = r$, $\rho_j = s > 0$ ($j \neq i_*$), together with the potential $\psi_0 = 0$, $\psi_{i_*} = 1$, $\psi_j = 0$ ($j \neq i_*$). Then $\bar\psi_L = 0$, $\bar\psi_R = p_{\min}$, $\bar\rho_R = p_{\min} r + (1-p_{\min})s$, and all edges $j \neq i_*$ satisfy $\psi_j - \psi_0 = 0$. Substituting into~\eqref{eq:bipartite-bochner} gives
+\[
+\frac{\calB(\rho,\psi)}{\calA(\rho,\psi)} \;=\; \frac{1}{2} + \frac{\bigl(p_{\min} r + (1-p_{\min})s\bigr)\theta_1(1,r) + \theta_2(1,r)}{2\,\theta(1,r)} + p_{\min}.
+\]
+Letting $s \to 0^+$ and taking the infimum over $r > 0$ yields $\kEM(K_{1,n}, p) \leq \frac{1}{2} + \ddiag(p_{\min}) + p_{\min}$.
+
+\medskip
+\noindent\textbf{Part (i): Universal non-asymptotic lower bound.} Fix any $r \in \R_{>0}^n$ with mean $\bar r = \E_p[R]$. Since $p_{\min} r_i \leq \bar r$ for every $i$, we have
+\begin{equation}
+\label{eq:rbar-vs-ddiag}
+\frac{1}{2}\bigl(\bar r\,\theta_1(1, r_i) + \theta_2(1, r_i)\bigr)
+\;\geq\; \frac{1}{2}\bigl(p_{\min} r_i\,\theta_1(1, r_i) + \theta_2(1, r_i)\bigr)
+\;\geq\; \ddiag(p_{\min})\,\theta(1, r_i).
+\end{equation}
+Set $\kappa := \frac{1}{2} + \frac{1}{3}\ddiag(p_{\min})$; by~\eqref{eq:rbar-vs-ddiag}, $W_\kappa(1, r_i; \bar r) \geq \frac{2}{3}\ddiag(p_{\min})\theta(1,r_i) > 0$ for all $i$. In the star Schur criterion~\eqref{eq:star-schur}, choose $t^2 = 1$ and the supporting line $L(r) := 1 + \frac{3r}{\bar r}$, which satisfies $\E_p[L(R)] = 4$ identically. We verify $(\theta(1,r) - 1)^2 < L(r)\,W_\kappa(1,r;\bar r)$ pointwise for all $r \in (0, \bar r / p_{\min}]$:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item If $r \geq 1$, Lemma~\ref{lem:upper-tail} and $L(r) > \frac{3r}{\bar r}$ give $\frac{(\theta(1,r)-1)^2}{L(r)} < \frac{r\theta_1(1,r)}{3r/\bar r} = \frac{1}{3}\bar r\theta_1(1,r)$. Hence
+\[
+\frac{1}{2}\bigl(\bar r\theta_1 + \theta_2\bigr) - \frac{(\theta-1)^2}{L(r)}
+\;>\; \frac{1}{6}\bar r\theta_1 + \frac{1}{2}\theta_2
+\;\geq\; \frac{1}{3}\cdot\frac{1}{2}\bigl(\bar r\theta_1 + \theta_2\bigr)
+\;\geq\; \frac{1}{3}\ddiag(p_{\min})\,\theta(1,r),
+\]
+by~\eqref{eq:rbar-vs-ddiag}.
+\item If $r \in (0, 1]$, Lemma~\ref{lem:I1} and $L(r) > 1$ give $\frac{(1-\theta(1,r))^2}{L(r)} < (1-\theta(1,r))^2 < \frac{1}{3}\theta_2(1,r)$. Hence
+\[
+\frac{1}{2}\bigl(\bar r\theta_1 + \theta_2\bigr) - \frac{(1-\theta)^2}{L(r)}
+\;>\; \frac{1}{2}\bar r\theta_1 + \frac{1}{6}\theta_2
+\;\geq\; \frac{1}{3}\cdot\frac{1}{2}\bigl(\bar r\theta_1 + \theta_2\bigr)
+\;\geq\; \frac{1}{3}\ddiag(p_{\min})\,\theta(1,r).
+\]
+\end{itemize}
+Dividing by $W_\kappa > 0$ and taking $\E_p$ yields $\E_p[(\theta(1,R)-1)^2 / W_\kappa] < \E_p[L(R)] = 4$, so~\eqref{eq:star-schur} holds and $\kEM(K_{1,n}, p) \geq \frac{1}{2} + \frac{1}{3}\ddiag(p_{\min})$.
+
+\medskip
+\noindent\textbf{Part (iii): Exact asymptotics of $\ddiag(p)$.} Let $L := \log(1/p)$ and assume $p \in (0, e^{-2})$ (so $L > 2$). Write $F_p(r) := \frac{p r \theta_1(1,r) + \theta_2(1,r)}{2\,\theta(1,r)}$. From~\eqref{eq:theta-derivs}, for every $r = e^x$ with $x > 0$, we have the exact algebraic decompositions
+\begin{equation}
+\label{eq:exact-theta-ratios}
+\frac{\theta_1(1,e^x)}{\theta(1,e^x)} \;=\; \frac{1}{x} - \frac{1}{e^x - 1}, \qquad
+\frac{\theta_2(1,e^x)}{\theta(1,e^x)} \;=\; \frac{1 - 1/x}{e^x} + \frac{1}{e^x(e^x - 1)}.
+\end{equation}
+Since $e^x - 1 > x > 0$,~\eqref{eq:exact-theta-ratios} implies $\frac{\theta_1(1,e^x)}{\theta(1,e^x)} < \frac{1}{x}$ and $\frac{\theta_2(1,e^x)}{\theta(1,e^x)} < \frac{1}{e^x}$. Setting $x_0 := \frac{1}{2}L + \frac{1}{2}\log(L/2)$ (so $e^{x_0} = \sqrt{L/(2p)}$ and $x_0 > L/2$ for $L > 2$) immediately yields the strict universal upper bound
+\begin{equation}
+\label{eq:ddiag-strict-ub}
+\ddiag(p) \;\leq\; F_p(e^{x_0}) \;<\; \frac{p e^{x_0}}{2 x_0} + \frac{1}{2 e^{x_0}} \;<\; \frac{p e^{x_0}}{L} + \frac{1}{2 e^{x_0}} \;=\; \sqrt{\frac{2p}{L}}.
+\end{equation}
+
+For the exact two-term expansion, assume $L \geq 16$ (i.e., $p \leq e^{-16}$). We first localize every $r > 0$ with $F_p(r) \leq \sqrt{2p/L}$ strictly inside the width-$4$ window $|x - x_0| < 2$ ($r = e^x$):
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+\item If $r \in (0, 1]$, then $\theta(1,r) \leq 1$ and $\theta_2(1,r) \geq \frac{1}{2}$ (Lemma~\ref{lem:theta2-bounds}(ii)), so $F_p(r) > \frac{1}{4} > \sqrt{2p/L}$.
+\item If $r = e^x$ with $0 < x \leq 2$, then $\theta(1,e^x) \leq \frac{e^2-1}{2} < 4$ and Lemma~\ref{lem:theta2-bounds}(i) gives $\theta_2(1,e^x) \geq \frac{1}{4e^2}$, so $F_p(e^x) > \frac{1}{32e^2} > 0.0042 > \sqrt{2 e^{-16}/16} \geq \sqrt{2p/L}$.
+\item If $2 \leq x \leq x_0 - 2$, then $1 - 1/x \geq \frac{1}{2}$ and $e^x \leq e^{-2}\sqrt{L/(2p)}$, so~\eqref{eq:exact-theta-ratios} gives
+\[
+F_p(e^x) \;>\; \frac{1 - 1/x}{2e^x} \;\geq\; \frac{e^2}{4}\sqrt{\frac{2p}{L}} \;>\; \sqrt{\frac{2p}{L}} \qquad (\text{since } e^2 > 7.38 > 4).
+\]
+\item If $x \geq x_0 + 2$, then $x > 2$ implies $e^x - 1 > 2x$ (as $e^2 - 1 > 4$ and $(e^x - 1 - 2x)' = e^x - 2 > 0$), so $\frac{1}{x} - \frac{1}{e^x - 1} > \frac{1}{2x}$. Since $u \mapsto e^u / u$ is strictly increasing on $[1, \infty)$ and $x_0 + 2 = \frac{1}{2}L + \frac{1}{2}\log(L/2) + 2 < \frac{3}{4}L$ for all $L \geq 16$,
+\[
+F_p(e^x) \;>\; \frac{p e^x}{4x} \;\geq\; \frac{p e^{x_0 + 2}}{4(x_0 + 2)} \;>\; \frac{e^2}{4}\cdot\frac{p\sqrt{L/(2p)}}{\frac{3}{4}L} \;=\; \frac{e^2}{6}\sqrt{\frac{2p}{L}} \;>\; \sqrt{\frac{2p}{L}}.
+\]
+\end{itemize}
+Hence any point with $F_p(r) \leq \sqrt{2p/L}$ has the form $r = e^{x_0 + \eta}$ with $|\eta| < 2$. Substituting~\eqref{eq:exact-theta-ratios} gives $F_p(e^x) = M_p(x) + R_p(x)$, where
+\[
+M_p(x) \;:=\; \frac{p e^x}{2x} + \frac{1 - 1/x}{2 e^x}, \qquad
+R_p(x) \;:=\; \frac{1}{2e^x(e^x - 1)} - \frac{p e^x}{2(e^x - 1)}.
+\]
+On $|x - x_0| < 2$, $e^x \geq e^{-2}\sqrt{L/(2p)}$, so $|R_p(x)| \leq \frac{1}{2(e^x - 1)^2} + p = O(p) = o\bigl(\sqrt{p/L}\,L^{-2}\bigr)$. Writing $x = x_0 + \eta$ ($|\eta| < 2$) and using $p e^{x_0} = \sqrt{pL/2}$ and $e^{-x_0} = \sqrt{2p/L}$, we have
+\[
+\frac{M_p(x_0 + \eta)}{\sqrt{2p/L}}
+\;=\; \frac{A(\eta) e^\eta + B(\eta) e^{-\eta}}{2}
+\;=\; \frac{A(\eta)+B(\eta)}{2}\cosh\eta + \frac{A(\eta)-B(\eta)}{2}\sinh\eta,
+\]
+where $A(\eta) := \frac{L}{2(x_0 + \eta)} = 1 - \frac{\log(L/2) + 2\eta}{L} + O\bigl(\frac{\log^2 L}{L^2}\bigr)$ and $B(\eta) := 1 - \frac{1}{x_0 + \eta} = 1 - \frac{2}{L} + O\bigl(\frac{\log L}{L^2}\bigr)$. Evaluating at $\eta = 0$ immediately gives the two-term upper bound
+\[
+\frac{M_p(x_0)}{\sqrt{2p/L}} \;=\; \frac{A(0) + B(0)}{2} \;=\; 1 - \frac{\log(L/2) + 2}{2L} + O\!\left(\frac{\log^2 L}{L^2}\right).
+\]
+For the matching lower bound across all $|\eta| < 2$, note that $\cosh\eta \geq 1 + \frac{1}{2}\eta^2$, $|\sinh\eta| \leq 2|\eta|$, $\frac{A(\eta)+B(\eta)}{2} \geq \frac{1}{2}$ for all large $L$, and $\bigl|\frac{A(\eta) - B(\eta)}{2}\bigr| \leq C_0\frac{\log L}{L}$ for an absolute constant $C_0 > 0$. Therefore, completing the square in $|\eta|$ yields
+\begin{align*}
+\frac{M_p(x_0 + \eta)}{\sqrt{2p/L}}
+&\;\geq\; 1 - \frac{\log(L/2) + 2}{2L} + \frac{1}{4}\eta^2 - \frac{2C_0 + 1}{L}\log L\,|\eta| - O\!\left(\frac{\log^2 L}{L^2}\right) \\
+&\;\geq\; 1 - \frac{\log(L/2) + 2}{2L} - O\!\left(\frac{\log^2 L}{L^2}\right),
+\end{align*}
+uniformly over all $|\eta| < 2$. Combining with $|R_p(x)| = O(p)$ proves~\eqref{eq:ddiag-asymp}.
+
+\medskip
+\noindent\textbf{Part (ii): Sharp asymptotic pinching via adaptive supporting line.} Let $\varepsilon := p_{\min} \in (0, 10^{-16}]$ and set $\bar r_0 := 12\sqrt{2\,\varepsilon\log(1/\varepsilon)} < 1.04 \times 10^{-6} < e^{-4}$. Fix any $r \in \R_{>0}^n$ with mean $\bar r = \E_p[R]$. We split into two regimes according to $\bar r$:
+
+\emph{Regime 1 ($\bar r \geq \bar r_0$).} Keep $t^2 = 1$ and $L(r) = 1 + \frac{3r}{\bar r}$. As established in Part~(i), for every $r \in (0, \bar r / \varepsilon]$ we have
+\[
+\frac{1}{2}\bigl(\bar r\theta_1(1,r) + \theta_2(1,r)\bigr) - \frac{(\theta(1,r) - 1)^2}{L(r)}
+\;>\; \frac{1}{6}\bigl(\bar r\theta_1(1,r) + \theta_2(1,r)\bigr).
+\]
+We verify that $\frac{\bar r\theta_1(1,r) + \theta_2(1,r)}{6\,\theta(1,r)} \geq \ddiag(\varepsilon)$ for every $r \in (0, \bar r/\varepsilon]$ (zero relative loss in Regime~1):
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+\item For $r \in (0, 1]$, $\theta(1,r) \leq 1$ and $\theta_2(1,r) \geq \frac{1}{2}$, so $\frac{\theta_2}{6\theta} \geq \frac{1}{12} > \sqrt{2\varepsilon/\log(1/\varepsilon)} > \ddiag(\varepsilon)$.
+\item For $r \in (1, e^2]$, $\theta(1,r) \leq \theta(1,e^2) = \frac{e^2-1}{2}$ and Lemma~\ref{lem:theta2-bounds}(i) gives $\theta_2(1,r) \geq \frac{1}{r(2+\log r)} \geq \frac{1}{4 e^2}$, so $\frac{\theta_2(1,r)}{6\theta(1,r)} \geq \frac{1}{12 e^2(e^2-1)} > 0.0017 > \sqrt{2\varepsilon/\log(1/\varepsilon)} > \ddiag(\varepsilon)$.
+\item For $r \in [e^2, \bar r / \varepsilon]$, the ratio $\frac{r - 1 - \log r}{r - 1} = 1 - \frac{\log r}{r - 1}$ is strictly increasing on $(1, \infty)$ and at $r = e^2$ exceeds $\frac{1}{2}$, so $\frac{\theta_1(1,r)}{\theta(1,r)} \geq \frac{1}{2\log r}$. Moreover $u \mapsto \frac{u}{\log(u/\varepsilon)}$ is strictly increasing on $[e\varepsilon, \infty)$ and $\bar r_0 < 1$, whence~\eqref{eq:ddiag-strict-ub} yields
+\begin{align*}
+\frac{\bar r\,\theta_1(1,r)}{6\,\theta(1,r)}
+&\;\geq\; \frac{\bar r}{12\log r}
+\;\geq\; \frac{\bar r}{12\log(\bar r/\varepsilon)}
+\;\geq\; \frac{\bar r_0}{12\log(\bar r_0/\varepsilon)} \\
+&\;>\; \frac{\bar r_0}{12\log(1/\varepsilon)}
+\;=\; \sqrt{\frac{2\varepsilon}{\log(1/\varepsilon)}}
+\;>\; \ddiag(\varepsilon).
+\end{align*}
+\end{itemize}
+
+\emph{Regime 2 ($\bar r < \bar r_0 < e^{-4}$).} Choose $t^2 := \frac{1}{\sqrt{2\bar r}} > 1$ and $L(r) := t^2\bigl(1 + \frac{3r}{\bar r}\bigr)$ (so $\E_p[L(R)] = 4 t^2$ identically). We bound $\frac{(\theta(1,r) - t^2)^2}{L(r)}$ pointwise across three exhaustive cases:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Case A ($\theta(1,r) \geq t^2$, hence $r > 1$):} Since $0 \leq \theta(1,r) - t^2 < \theta(1,r) - 1$, Lemma~\ref{lem:upper-tail} and $L(r) > 3 t^2 r/\bar r$ give
+\[
+\frac{(\theta(1,r) - t^2)^2}{L(r)} \;<\; \frac{r\,\theta_1(1,r)}{3 t^2 (r/\bar r)} \;=\; \frac{2\sqrt{2\bar r}}{3}\cdot\frac{1}{2}\bar r\,\theta_1(1,r).
+\]
+\item \emph{Case B ($r \geq 1$ and $\theta(1,r) < t^2$):} By the logarithmic--geometric mean inequality $\sqrt{r} \leq \theta(1,r) < t^2 = (2\bar r)^{-1/2}$, we have $r < \frac{1}{2\bar r}$. Using $0 < t^2 - \theta(1,r) < t^2$, $L(r) > 3 t^2 r/\bar r$, and Lemma~\ref{lem:theta2-bounds}(i),
+\[
+\frac{(t^2 - \theta(1,r))^2}{L(r)} \;<\; \frac{t^2\,\bar r}{3r} \;=\; \frac{\sqrt{\bar r}}{3\sqrt{2}\,r}
+\;\leq\; \frac{\sqrt{2\bar r}\,\bigl(2 + \log(\frac{1}{2\bar r})\bigr)}{3}\cdot\frac{1}{2}\theta_2(1,r).
+\]
+\item \emph{Case C ($0 < r < 1$):} Here $0 < t^2 - \theta(1,r) < t^2$, so Lemma~\ref{lem:theta2-bounds}(iii) yields
+\[
+\frac{(t^2 - \theta(1,r))^2}{L(r)} \;<\; \frac{t^2}{1 + 3r/\bar r} \;=\; \frac{1}{\sqrt{2\bar r}\,(1 + 3r/\bar r)}
+\;\leq\; 2\sqrt{2}\,\sqrt{\bar r}\,\log^2(1/\bar r)\cdot\frac{1}{2}\theta_2(1,r).
+\]
+\end{itemize}
+Since $\bar r < \bar r_0 < e^{-4}$, we have $\log(1/\bar r) > 4$, so Case~C dominates both Case~A ($\frac{2\sqrt{2}}{3} < 2\sqrt{2}\log^2(1/\bar r)$) and Case~B ($\frac{\sqrt{2}}{3}(2 + \log\frac{1}{2\bar r}) < 2\sqrt{2}\log^2(1/\bar r)$). Furthermore, $u \mapsto \sqrt{u}\log^2(1/u)$ has derivative $\frac{1}{2}u^{-1/2}\log(1/u)(\log(1/u) - 4) > 0$ on $(0, e^{-4})$, so it is strictly increasing on $(0, \bar r_0]$. Hence, for every $r \in (0, \bar r/\varepsilon]$,
+\[
+\frac{1}{2}(\bar r\theta_1 + \theta_2) - \frac{(\theta - t^2)^2}{L(r)}
+\;\geq\; \Bigl(1 - 2\sqrt{2}\,\sqrt{\bar r_0}\,\log^2(1/\bar r_0)\Bigr)\ddiag(\varepsilon)\,\theta(1,r).
+\]
+At $\varepsilon = 10^{-16}$, $\bar r_0 = 1.03006\ldots \times 10^{-6}$, giving $1 - 2\sqrt{2}\sqrt{\bar r_0}\log^2(1/\bar r_0) = 0.4544\ldots > \frac{1}{3}$; as $\varepsilon \to 0^+$, $\sqrt{\bar r_0}\log^2(1/\bar r_0) = O(\varepsilon^{1/4}\log^{9/4}(1/\varepsilon)) \to 0$. Dividing by $t^2 W_\kappa$ and taking $\E_p$ establishes~\eqref{eq:star-pinch}.
+
+\medskip
+\noindent\textbf{Part (iv).} The modified log-Sobolev inequality $\alpha_{\mathrm{MLSI}} \geq 2\kEM$ and exact tensorization $\kEM(G_1 \square \cdots \square G_d) = \min_j \kEM(G_j)$ follow directly from Erbar--Maas~\cite[Theorems~7.3 and~4.12]{ErbarMaas2012} combined with Parts~(i)--(iii). For an atomless leaf probability measure $\mu$, the proof of Part~(i) with $t^2 = 1$ and $L(r) = 1 + 3r/\bar r$ gives $\E_\mu[(\theta(1,R)-1)^2 / W_{1/2}] < 4$ strictly for every fixed positive bounded density $\rho$, while testing $\rho = r$ on a measurable set $E$ with $\mu(E) = \varepsilon > 0$ and $\rho = s \to 0^+$ on $E^c$ yields $\kEM(K_{1,\mu}) \leq \frac{1}{2} + \ddiag(\varepsilon) + \varepsilon \to \frac{1}{2}$ as $\varepsilon \to 0^+$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_universality_trichotomy_and_crossover.pdf}
+\caption{(a) Curvature excess above $\frac{1}{2}$ across diameter-$\leq 2$ Markov chains at $\lambda_1 = 1$: complete graphs $K_n$ ($\frac{1}{2\log n}$), weighted stars $K_{1,n}$ ($\frac{\sqrt{2}+o(1)}{\sqrt{n\log n}}$, pinched inside the universal Theorem~\ref{thm:star-main}(i) band $[\frac{1}{3}\ddiag, \ddiag + n^{-1}]$), and Bakry--\'Emery curvature $\kBE(K_{1,n}) = 2/n \to 0$. (b) Exact $m = 5$ variational crossover on $K_{m,m}$ between the symmetric double-spike family $\kdbl(m)$ and three-state star lumping $\kstar(1/m)$.}
+\label{fig:trichotomy}
+\end{figure}
+
+\section{Complete Bipartite Random Walks: Lumping, \texorpdfstring{$m = 5$}{m = 5} Variational Crossover, and Bakry--\'Emery Collapse}
+\label{sec:bipartite-rw}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bipartite-rw}]
+\textbf{Part (i).} Restricting the infimum defining $\kEM(K_{m,n}, \pi_L, \pi_R)$ to densities and potentials constant on $L$ ($\rho_u \equiv \rho_0$, $\psi_u \equiv \psi_0$) collapses the quadratic forms~\eqref{eq:def-A}--\eqref{eq:def-B} identically to those of the weighted star $(K_{1,n}, \pi_R)$. Symmetrically, restricting to functions constant on $R$ collapses them to $(K_{1,m}, \pi_L)$. Applying Theorem~\ref{thm:star-main}(i) yields~\eqref{eq:bipartite-lumping}.
+
+\medskip
+\noindent\textbf{Part (ii).} For $m = 2$, $K_{2,2} = K_2 \square K_2$ with generator $\frac{1}{2}(L_{K_2}\otimes I + I \otimes L_{K_2})$, where $L_{K_2} = \binom{-1\;\;1}{\;1\;-1}$ satisfies $\kEM(K_2) = 2$ (directly from~\eqref{eq:bipartite-bochner}: $\calB/\calA = \frac{3}{2} + \frac{\theta_1 b + \theta_2 a}{2\theta} \geq 2$ since $(\theta_1 - \theta_2)(b-a) \geq 0$). By exact tensorization~\cite[Theorem~4.12]{ErbarMaas2012}, $\kEM(K_{2,2}) = \frac{1}{2}\cdot 2 = 1$.
+
+Now consider uniform $K_{m,m}$ ($m \geq 3$, $p := 1/m$, $q := 1 - p$) with symmetric double-spike density $\rho_L = \rho_R = (r, 1, \dots, 1)$ ($r > 0$, $\bar\rho = pr + q$). The symmetry group $G := S_{m-1} \times S_{m-1}$ (permuting the $m-1$ background vertices in $L$ and independently in $R$) leaves $\rho$, $\calA(\rho,\cdot)$, and $\calB(\rho,\cdot)$ invariant. Under $G$, $\R^{2m}$ decomposes as
+\[
+\R^{2m} \;=\; (S^+ \oplus S^-) \;\oplus\; S_{\perp, L} \;\oplus\; S_{\perp, R},
+\]
+where $S^+ \oplus S^-$ is the $4$-dimensional $G$-invariant subspace (split further by the $L \leftrightarrow R$ swap into the $2$-dimensional even subspace $S^+$ and odd subspace $S^-$), $S_{\perp, L} := \{\psi : \psi_R \equiv 0,\, \psi_L(1) = 0,\, \sum_{u=2}^m \psi_L(u) = 0\}$, and $S_{\perp, R} := \{\psi : \psi_L \equiv 0,\, \psi_R(1) = 0,\, \sum_{v=2}^m \psi_R(v) = 0\}$.
+
+\emph{Step 1: Non-invariant subspaces $S_{\perp, L}$ and $S_{\perp, R}$ via Schur's lemma.} The subspaces $S_{\perp, L}$ and $S_{\perp, R}$ carry the pairwise non-isomorphic irreducible representations $\mathrm{std}_{m-1}\otimes \mathbf{1}$ and $\mathbf{1}\otimes\mathrm{std}_{m-1}$ of $G$, neither isomorphic to the trivial representation on $S^+ \oplus S^-$. By Schur's lemma, $\calA(\rho,\cdot)$ and $\calB(\rho,\cdot)$ are simultaneously block-diagonal across $(S^+, S^-, S_{\perp, L}, S_{\perp, R})$, and $\calB/\calA$ takes a single constant eigenvalue $\lambda_\perp(m, r)$ on $S_{\perp, L} \oplus S_{\perp, R}$ (equal on both summands by $L \leftrightarrow R$ swap). For any nonzero $\psi \in S_{\perp, L}$, we have $\bar\psi_L = \bar\psi_R = 0$ (so the rank-one cross-term in~\eqref{eq:bipartite-bochner} vanishes) and $\psi_v - \psi_u = -\psi_u$ for every $u \geq 2$. Summing over $v = 1$ (weight $p$) and $v \geq 2$ (total weight $q$) yields the exact closed-form eigenvalue
+\[
+\lambda_\perp(m, r) \;=\; \frac{1}{2} + \frac{\bar\rho}{2}\cdot\frac{p\,S(r) + q}{p\,\theta(1,r) + q}, \qquad S(r) \;:=\; \theta_1(1,r) + \theta_2(1,r) \;=\; \frac{(r-1)^2}{r\log^2 r}.
+\]
+We claim that $\lambda_\perp(m, r) > \kdbl(m)$ for all $m \geq 3$ and all $r > 0$:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+\item For $r > 1$, $\frac{S(r)}{\theta(1,r)} = \frac{r-1}{r\log r} < 1$ (since $x > 1 - e^{-x}$ for $x = \log r > 0$). Thus $\frac{pS(r)+q}{p\theta(1,r)+q}$ is a strict convex combination of $\frac{S(r)}{\theta(1,r)}$ and $1$, so $\lambda_\perp(m,r) > \frac{1}{2} + \frac{\bar\rho S(r)}{2\theta(1,r)} = \lambda^+(m,r) \geq \kdbl(m)$ (where $\lambda^+(m,r)$ is the even-subspace eigenvalue below).
+\item For $r \in (0, 1]$, writing $x = \log(1/r) \geq 0$ gives $S(r) = \bigl(\frac{\sinh(x/2)}{x/2}\bigr)^2 \geq 1$, so $p S(r) + q \geq 1$, while $\theta(1,r) \leq \frac{1+r}{2}$ implies $p\theta(1,r) + q \leq 1 - \frac{p(1-r)}{2}$. Setting $t := p(1-r) \in [0, p]$,
+\[
+\lambda_\perp(m, r) \;\geq\; \frac{1}{2} + \frac{1}{2}\cdot\frac{1 - t}{1 - t/2} \;\geq\; \frac{1}{2} + \frac{1}{2}\cdot\frac{1 - p}{1 - p/2} \;=\; 1 - \frac{1}{2(2m - 1)} \;\geq\; \frac{9}{10}
+\]
+for all $m \geq 3$. On the other hand, testing $r = 14$ in $S^-$ (or $r = m$ in $S^+$ for $m \geq 4$) shows $\kdbl(m) < 0.89 < \frac{9}{10}$ for all $m \geq 3$.
+\end{itemize}
+Consequently, $\kdbl(m) = \inf_{r > 0} \min\bigl(\lambda^+(m,r),\; \lambda^-(m,r)\bigr)$ is determined entirely by the two $2$-dimensional subspaces $S^+$ and $S^-$.
+
+\emph{Step 2: Even subspace $S^+$ ($\psi_L = \psi_R = (x, y, \dots, y)$).} Here $\bar\psi_R = \bar\psi_L$, so the cross-term vanishes and only the off-diagonal edges $(r,1)$ and $(1,r)$ contribute $(\psi_v - \psi_u)^2 = (x-y)^2$. Using $\frac{S(r)}{2\theta(1,r)} = \frac{r-1}{2r\log r}$, the unique non-constant eigenvalue on $S^+$ is
+\[
+\lambda^+(m, r) \;=\; \frac{1}{2} + \frac{(pr+q)(r-1)}{2r\log r}.
+\]
+Evaluating at $r = m/\log m$ gives the rigorous upper bound
+\begin{equation}
+\label{eq:kdbl-ub}
+\kdbl(m) \;\leq\; \lambda^+(m, m/\log m) \;=\; \frac{1}{2} + \frac{1 + o(1)}{2\log m}.
+\end{equation}
+For the matching lower bound on $S^+$, for $r \in (0,1]$ we have $\lambda^+(m,r) \geq \frac{1}{2} + \frac{q}{2} = 1 - \frac{1}{2m}$; for $r \in (1, \log m]$ we have $\frac{r-1}{2r\log r} \geq \frac{1 - 1/\log m}{2\log\log m}$; for $r \in [\log m, m]$ we have $\lambda^+(m,r) \geq \frac{1}{2} + \frac{q(1 - 1/\log m)}{2\log m}$; and for $r \geq m$ we have $\lambda^+(m,r) \geq \frac{1}{2} + \frac{p(r-1)}{2\log r} \geq \frac{1}{2} + \frac{1 - 1/m}{2\log m}$. Hence $\inf_{r > 0} \lambda^+(m, r) = \frac{1}{2} + \frac{1 + o(1)}{2\log m}$.
+
+\emph{Step 3: Rigorous matching lower bound on the odd subspace $S^-$ ($\psi_L = -\psi_R = (x, y, \dots, y)$).} Fix any $\varepsilon \in (0, \frac{1}{2})$ and set $\delta := \frac{1 - \varepsilon}{2\log m}$. Writing $M(\delta) := 2\bigl(\calB - (\frac{1}{2}+\delta)\calA\bigr)|_{S^-}$, direct evaluation of~\eqref{eq:bipartite-bochner} gives the $2\times 2$ matrix with entries $M_{00} = a + w$, $M_{11} = b + w$, and $M_{01} = c + w$, where
+\begin{align*}
+w &= 2pq\bigl(\tfrac{1}{2}\bar\rho S(r) - \delta\,\theta(1,r)\bigr), &
+c &= 2pq\bigl(\bar\rho + \theta(1,r)\bigr), \\
+a &= 4p^2\bigl(\tfrac{1}{2}\bar\rho - \delta r + pr + q\theta(1,r)\bigr), &
+b &= 4q^2\bigl(\tfrac{1}{2}\bar\rho - \delta + q + p\theta(1,r)\bigr).
+\end{align*}
+Note the exact determinant identity $\det M(\delta) = w(a + b - 2c) + ab - c^2$. We prove $M_{00} > 0$, $M_{11} > 0$, and $\det M(\delta) > 0$ for every $r > 0$ and all sufficiently large $m$ (depending only on $\varepsilon$), across four exhaustive regimes:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=2pt]
+\item \emph{Regime A ($r \in (0, 1]$):} Here $\theta(1,r) \leq 1$, $S(r) \geq 1$, $\bar\rho \geq q$, so $w \geq 2pq(\frac{1}{2}q - \delta) > \frac{1}{2}p$, $a \geq 4p^2(\frac{1}{2}q - \delta) > 0$, $b \geq 4q^2(\frac{3}{2}q - \delta) > 5$, and $c \leq 4pq$. Hence $M_{00} > 0$, $M_{11} > 0$, and $\det M(\delta) > w(b - 2c) - c^2 > 2p - 16p^2 > 0$.
+\item \emph{Regime B ($1 < r \leq \frac{\varepsilon^2 m}{100}$):} First verify $a > 0$: for $1 < r \leq 2$, $\frac{1}{2}\bar\rho > \frac{1}{2} > 2\delta \geq \delta r$; for $2 < r \leq \frac{\varepsilon^2 m}{100}$, $\theta(1,r) = \frac{r-1}{\log r} > \frac{r}{2\log m}$, so $q\theta(1,r) - \delta r > \frac{r}{2\log m}(q - (1-\varepsilon)) > 0$. Second, bound $w$ below: for $1 < r \leq \log m$, $\frac{S(r)}{2\theta(1,r)} = \frac{r-1}{2r\log r} \geq \frac{1 - 1/\log m}{2\log\log m} \gg \delta$, while for $\log m \leq r \leq \frac{\varepsilon^2 m}{100}$, $\frac{\bar\rho S(r)}{2\theta(1,r)} - \delta \geq \frac{q(1 - 1/\log m)}{2\log m} - \frac{1-\varepsilon}{2\log m} \geq \frac{\varepsilon}{3\log m}$, so $w \geq \frac{2\varepsilon pq\theta(1,r)}{3\log m} > 0$. Third, direct expansion gives
+\[
+b - 2c \;=\; 4q^2\bigl(\tfrac{3}{2}q - \delta\bigr) - 4pq^2 + 2pq(q - 2p)r - 4p^2 q\theta(1,r) \;\geq\; 5
+\]
+for all large $m$ (as $\theta(1,r) < r$ and $q^2 - 4p > 0$). Also $c \leq 2p(1 + pr + \theta(1,r)) \leq 6p\theta(1,r)$ (since $\theta(1,r) \geq 1$ and $pr \leq 1$). For $1 < r \leq \sqrt{m}$ we have $p\theta(1,r) \leq m^{-1/2}$; for $\sqrt{m} \leq r \leq \frac{\varepsilon^2 m}{100}$ we have $\log r \geq \frac{1}{2}\log m$, hence $p\theta(1,r) \leq \frac{2pr}{\log m} \leq \frac{\varepsilon^2}{50\log m}$. Therefore, in all of Regime~B,
+\[
+\frac{c^2}{w(b - 2c)} \;\leq\; \frac{36 p^2\theta(1,r)^2}{\frac{10\varepsilon pq\theta(1,r)}{3\log m}} \;=\; \frac{54\log m}{5\varepsilon q}\,p\theta(1,r) \;\leq\; \frac{54\,\varepsilon}{250\,q} \;<\; \frac{1}{2},
+\]
+whence $\det M(\delta) > w(b - 2c) - c^2 > \frac{1}{2}w(b-2c) > 0$.
+\item \emph{Regime C ($\frac{\varepsilon^2 m}{100} \leq r \leq 40 m$):} Write $x := pr \in [\frac{\varepsilon^2}{100}, 40]$. Then $\log r = \log m + \log x = (1 + o(1))\log m$ uniformly on $[\frac{\varepsilon^2}{100}, 40]$, $\bar\rho = q + x$, and $p\theta(1,r) = \frac{x}{\log m}(1 + o(1))$. Thus $a > 0$ (since $q\theta(1,r) \sim \frac{r}{\log m} > \delta r$), $w = 2pq\bigl(\frac{q + x + o(1)}{2\log m} - \frac{1-\varepsilon}{2\log m}\bigr)\theta(1,r) \geq \frac{(1-o(1))x(x + \varepsilon/2)}{\log^2 m}$, $b - 2c = 6 + 2x - o(1)$, and $c = \frac{2x}{\log m}(1 + o(1))$. Consequently,
+\begin{align*}
+\det M(\delta) \;>\; w(b - 2c) - c^2
+&\;\geq\; \frac{x\bigl((x + \varepsilon/2)(6 + 2x) - 4x - o(1)\bigr)}{\log^2 m} \\
+&\;=\; \frac{x\bigl(2x^2 + 2x + 3\varepsilon + \varepsilon x - o(1)\bigr)}{\log^2 m} \;>\; \frac{2x^2}{\log^2 m} \;>\; 0.
+\end{align*}
+\item \emph{Regime D ($r \geq 40 m$):} Write $x := pr \geq 40$. Since $\frac{1}{2}\bar\rho S(r) / (\delta\theta(1,r)) = \frac{(q+x)(1-1/r)\log m}{(1-\varepsilon)\log(mx)} > \frac{40}{1 + \log(40)/\log m} > 6$ for all large $m$, we have $w \geq \frac{2}{3}pq\cdot\frac{1}{2}\bar\rho S(r) \geq \frac{q x^2}{4\log^2 r}$. Here $a$ may become negative, with $|a| \leq 4p^2\delta r = \frac{2(1-\varepsilon)px}{\log m}$, so $|a|/w \leq \frac{8\log^2 r}{q r \log m} \to 0$ uniformly for $r \geq 40 m$, giving $M_{00} = a + w > 0$. Moreover $a + b - 2c \geq (2q^2 - 8pq - 4p\delta)x \geq \frac{3}{2}x$, $b \leq 10 x$, and $c \leq 2q(2px + \frac{x}{\log r})$, so $c^2 + |a|b \leq \frac{8q^2 x^2}{\log^2 r} + 32q^2 p^2 x^2 + \frac{20 p x^2}{\log m}$. Comparing against $w(a + b - 2c) \geq \frac{3q x^3}{8\log^2 r}$ (where $\frac{3}{8}x \geq 15 > 8$ and $\frac{p\log^2 r}{x} = \frac{\log^2 r}{r} \to 0$ uniformly for $r \geq 40m$) yields $\det M(\delta) \geq w(a + b - 2c) - c^2 - |a|b > 0$.
+\end{enumerate}
+Since $\varepsilon \in (0, \frac{1}{2})$ was arbitrary, combining~\eqref{eq:kdbl-ub} with Steps~1--3 proves $\kdbl(m) = \frac{1}{2} + \frac{1+o(1)}{2\log m}$. Comparing with Theorem~\ref{thm:star-main}(ii)--(iii) gives~\eqref{eq:dbl-asymp}, and the $160$-digit certifier evaluates $\kdbl(m)$ and $\kstar(1/m)$ for $m = 2, 3, 4, 5, 6, \dots$ (Table~\ref{tab:kmm}), certifying the exact crossover between $m = 4$ and $m = 5$.
+
+\medskip
+\noindent\textbf{Part (iii).} Recall the Bakry--\'Emery operators $\Gamma(f)(x) = \frac{1}{2}\sum_y Q(x,y)(f(y)-f(x))^2$ and $\Gamma_2(f)(x) = \frac{1}{2}L(\Gamma(f))(x) - \Gamma(f, Lf)(x)$. By $L \leftrightarrow R$ symmetry, assume $1 \leq m \leq n$ with $n \geq 2$. Fix a vertex $v_0 \in R$ (connected to all $m$ vertices in $L$) and set $f(v_0) = 0$ by shift invariance. Write $x_u := f(u)$ ($u \in L$) and $y_v := f(v)$ ($v \in R \setminus \{v_0\}$), with averages $\bar x := \frac{1}{m}\sum_{u\in L} x_u$, $S_2 := \frac{1}{m}\sum_{u\in L} x_u^2$, and $\bar y := \frac{1}{n}\sum_{v\neq v_0} y_v$ (so $\bar f_R = \bar y$ as $f(v_0)=0$). Direct computation gives $\Gamma(f)(v_0) = \frac{1}{2}S_2$ and
+\[
+\Gamma_2(f)(v_0) = \frac{1}{4mn}\sum_{u\in L}\Bigl(x_u^2 + \sum_{v \neq v_0}(y_v - x_u)^2\Bigr) - \frac{1}{4}S_2
++ \frac{1}{2m}\sum_{u\in L} x_u\bigl(x_u + \bar x - \bar y\bigr).
+\]
+Using $\sum_{u\in L}(y_v - x_u)^2 = m(y_v - \bar x)^2 + m(S_2 - \bar x^2)$, we minimize explicitly over each $y_v$ ($v \neq v_0$):
+\[
+\frac{1}{4n}\sum_{v\neq v_0}(y_v - \bar x)^2 - \frac{1}{2}\bar x\cdot\frac{1}{n}\sum_{v\neq v_0} y_v
+= \frac{1}{4n}\sum_{v\neq v_0}\bigl((y_v - 2\bar x)^2 - 3\bar x^2\bigr)
+\;\geq\; -\frac{3(n-1)}{4n}\bar x^2,
+\]
+with exact equality at $y_v \equiv 2\bar x$. Substituting this minimum back into $\Gamma_2(f)(v_0)$ gives
+\begin{align*}
+\inf_y \Gamma_2(f)(v_0)
+&= \frac{1}{4n}S_2 + \frac{n-1}{4n}(S_2 - \bar x^2) - \frac{1}{4}S_2 + \frac{1}{2}S_2 + \frac{1}{2}\bar x^2 - \frac{3(n-1)}{4n}\bar x^2 \\
+&= \frac{1}{2}S_2 - \frac{n - 2}{2n}\bar x^2.
+\end{align*}
+By Cauchy--Schwarz, $0 \leq \bar x^2 \leq S_2$ (with $\bar x^2 = S_2$ when $x_u \equiv 1$, and $\bar x = 0$ achievable whenever $m \geq 2$). Since $n \geq 2$, $\frac{n-2}{2n} \geq 0$, so $\inf_y \Gamma_2(f)(v_0) \geq \bigl(\frac{1}{2} - \frac{n-2}{2n}\bigr)S_2 = \frac{1}{n}S_2 = \frac{2}{n}\Gamma(f)(v_0)$, with exact equality at $x_u \equiv 1$, $y_v \equiv 2$. Swapping $L$ and $R$ at a vertex $u_0 \in L$ gives local curvature $\frac{1}{2}S_2 - \frac{m-2}{2m}\bar x^2$: when $m = 1$ (hub of $K_{1,n}$), the coefficient $-\frac{1-2}{2} = +\frac{1}{2}$ is positive and $\bar x = 0$ is achievable since $n \geq 2$, yielding local curvature $1$; when $m \geq 2$, the local curvature is $\frac{2}{m}$. Taking the minimum over $L$ and $R$ yields $\kBE(K_{m,n}, Q_{\mathrm{RW}}) = \min(1, \frac{2}{m}, \frac{2}{n}) = \min(1, \frac{2}{\max(m,n)})$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified $160$-digit values (truncated to $8$ decimals) for weighted stars $(K_{1,m}, Q_{\mathrm{RW}})$ and the exact $m = 5$ variational crossover on $K_{m,m}$.}
+\label{tab:kmm}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rrrrrrc@{}}
+\toprule
+$m$ & $\ddiag(1/m)$ & $\frac{1}{2}+\frac{1}{3}\ddiag(1/m)$ & $\kstar(1/m)$ & $\frac{1}{2}+\ddiag(1/m)+\frac{1}{m}$ & $\kdbl(m)$ & $K_{m,m}$ winner \\
+\midrule
+$2$ & $0.35267362$ & $0.61755787$ & $1.00000000$ & $1.35267362$ & $1.00000000$ & Tie ($=1$) \\
+$3$ & $0.28688573$ & $0.59562858$ & $0.92890186$ & $1.12021906$ & $0.88167809$ & Double-spike \\
+$4$ & $0.24755260$ & $0.58251753$ & $0.85812360$ & $0.99755260$ & $0.83705308$ & Double-spike \\
+$5$ & $0.22067863$ & $0.57355954$ & $0.80888084$ & $0.92067863$ & $0.81089919$ & \textbf{Star lumping} \\
+$6$ & $0.20083420$ & $0.56694473$ & $0.77340206$ & $0.86750086$ & $0.79286160$ & Star lumping \\
+$10$ & $0.15400126$ & $0.55133375$ & $0.69484846$ & $0.75400126$ & $0.75220194$ & Star lumping \\
+$100$ & $0.04555250$ & $0.51518417$ & $0.54827997$ & $0.55555250$ & $0.64616489$ & Star lumping \\
+$10^4$ & $0.00384814$ & $0.50128271$ & $0.50393160$ & $0.50394814$ & $0.56928902$ & Star lumping \\
+$10^8$ & $0.00002954$ & $0.50000985$ & $0.50002955$ & $0.50002955$ & --- & Star lumping \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Aspect-Ratio Negativity Collapse of Unit-Weight \texorpdfstring{$K_{m,n}$}{K\_\{m,n\}}}
+\label{sec:unit}
+
+We first prove the two-line power-series global uniqueness lemma for the critical aspect ratio $\gamma_c$.
+
+\begin{lemma}[Global Uniqueness of $(\gamma_c, r_c)$]
+\label{lem:I4}
+Let $G(r) := 1 + \frac{\theta(1,r) + \theta_2(1,r)}{\theta_1(1,r)}$ for $r \in (0, \infty)$ \textup{(extended continuously by $G(1) = 4$)}. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item $G(r) > 4$ for every $r \in (0, 1)$.
+\item On $(1, \infty)$, $G'(r)$ has a unique zero $r_c = 2.033629449363\ldots \in (2, 3)$, with $G'(r) < 0$ on $(1, r_c)$ and $G'(r) > 0$ on $(r_c, \infty)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write $r = e^x$ ($x \in \R\setminus\{0\}$). From~\eqref{eq:theta-derivs}, $\theta(1,e^x) = \frac{e^x-1}{x}$, $\theta_1(1,e^x) = \frac{e^x-1-x}{x^2}$, and $\theta_2(1,e^x) = \frac{x - 1 + e^{-x}}{x^2}$, so
+\[
+G(e^x) \;=\; 1 + \frac{x(e^x - 1) + (x - 1 + e^{-x})}{e^x - 1 - x}
+\;=\; \frac{(x+1)e^x - x - 2 + e^{-x}}{e^x - 1 - x}.
+\]
+\textbf{(i)} For $x = -u < 0$ ($u > 0$), $e^{-u} - 1 + u > 0$, so $G(e^{-u}) > 4$ is equivalent to
+\[
+e^u\Bigl((-u - 3)e^{-u} - 3u + 2 + e^u\Bigr) \;=\; e^{2u} - (3u - 2)e^u - (u + 3) \;>\; 0.
+\]
+Expanding in Maclaurin series yields $\sum_{k=3}^{\infty} \frac{2^k - 3k + 2}{k!}\,u^k$, whose coefficients satisfy $2^k + 2 > 3k$ for all $k \geq 3$ by induction ($2^3 + 2 = 10 > 9$, and $2^{k+1} + 2 = 2(2^k+2) - 2 > 6k - 2 \geq 3(k+1)$). Hence $G(r) > 4$ for all $r \in (0, 1)$.
+
+\medskip
+\noindent\textbf{(ii)} For $x > 0$, write $N(x) := (x+1)e^x - x - 2 + e^{-x}$ and $D(x) := e^x - 1 - x > 0$. Differentiating gives $\frac{d}{dx}G(e^x) = \frac{H(x)}{D(x)^2}$, where direct expansion yields
+\[
+H(x) \;:=\; N'(x)D(x) - N(x)D'(x) \;=\; e^{2x} - (x^2 + x)e^x - 3 + (x + 2)e^{-x}.
+\]
+Multiply by $e^x > 0$ and expand in Maclaurin series:
+\[
+e^x H(x) \;=\; e^{3x} - (x^2 + x)e^{2x} - 3e^x + x + 2 \;=\; \sum_{n=0}^{\infty} \frac{b_n}{n!}\,x^n,
+\]
+where $b_0 = b_1 = b_2 = b_3 = 0$, $b_4 = -2$, $b_5 = 0$, and for all $n \geq 6$,
+\[
+b_n \;=\; 3^n - n(n+1)2^{n-2} - 3.
+\]
+We claim $b_n > 0$ for all $n \geq 6$. At $n = 6$, $b_6 = 729 - 42\cdot 16 - 3 = 54 > 0$. For the induction step from $n \geq 6$ to $n + 1$, multiplying $3^n > n(n+1)2^{n-2} + 3$ by $3$ gives
+\[
+3^{n+1} > 3n(n+1)2^{n-2} + 9 \;\geq\; 2(n+1)(n+2)2^{n-2} + 3 \;=\; (n+1)(n+2)2^{n-1} + 3,
+\]
+since $3n(n+1) - 2(n+1)(n+2) = (n+1)(n-4) \geq 14 > 0$ for all $n \geq 6$. Therefore
+\[
+\frac{e^x H(x)}{x^4} \;=\; -\frac{1}{12} \;+\; \sum_{n=6}^{\infty} \frac{b_n}{n!}\,x^{n-4}
+\]
+is \emph{strictly increasing} on $(0, \infty)$ from $-\frac{1}{12}$ to $+\infty$. Consequently $H(x)$ has a unique positive zero $x_c = \log r_c$, with $H < 0$ on $(0, x_c)$ and $H > 0$ on $(x_c, \infty)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unit-collapse}]
+\textbf{Part (i).} For unit-weight $K_{m,n}$ ($Q(u,v) = Q(v,u) = 1$, $\pi \equiv \frac{1}{m+n}$), the generator acts by $(Lf)(u) = n(\bar f_R - f_u)$ ($u\in L$) and $(Lf)(v) = m(\bar f_L - f_v)$ ($v \in R$). Fix $r > 0$, $s > 0$, $y \in \R$, and test the three-state density $\rho_L \equiv 1$, $\rho_{v_0} = r$, $\rho_v = s$ ($v \in R \setminus \{v_0\}$) together with the three-state potential $\psi_L \equiv 0$, $\psi_{v_0} = 1$, $\psi_v = y$ ($v \in R \setminus \{v_0\}$). Set $p := 1/n$, $q := 1 - p$, $\gamma := n/m$, so $\bar\psi_L = 0$, $\bar\psi_R = p + qy$, $\bar\rho_L = 1$, and $\bar\rho_R = pr + qs$. Since $(L\psi)_u = n\bar\psi_R$, $(L\psi)_{v_0} = -m$, $(L\psi)_v = -my$, $(L\rho)_u = n(\bar\rho_R - 1)$, $(L\rho)_{v_0} = m(1-r)$, and $(L\rho)_v = m(1-s)$, direct substitution into~\eqref{eq:def-B} yields the exact closed-form three-state Bochner Hessian
+\begin{equation}
+\label{eq:unit-3state-B}
+\frac{m + n}{m^2 n}\,\calB(\rho, \psi)
+\;=\; B_r + y^2 B_s + \gamma(p + qy)\bigl(p\,\theta(1,r) + q y\,\theta(1,s)\bigr),
+\end{equation}
+where
+\begin{align*}
+B_r &\;:=\; p\Bigl(\theta(1,r) + \tfrac{1}{2}\gamma(\bar\rho_R - 1)\theta_1(1,r) + \tfrac{1}{2}(1-r)\theta_2(1,r)\Bigr), \\
+B_s &\;:=\; q\Bigl(\theta(1,s) + \tfrac{1}{2}\gamma(\bar\rho_R - 1)\theta_1(1,s) + \tfrac{1}{2}(1-s)\theta_2(1,s)\Bigr),
+\end{align*}
+while $\frac{m+n}{m n}\calA(\rho,\psi) = p\theta(1,r) + q y^2\theta(1,s) > 0$. Setting $y = 0$, dividing~\eqref{eq:unit-3state-B} by $p\theta(1,r)$, sending $s \to 0^+$ (so $\bar\rho_R \to pr = r/(\gamma m)$), and applying Euler's identity $(1 - r)\theta_2(1,r) = \theta_2(1,r) + \theta_1(1,r) - \theta(1,r)$ gives
+\[
+\frac{\kEM^{\mathrm{unit}}(K_{m,n})}{m}
+\;\leq\; 1 + \frac{1}{m} + \frac{\bigl(\frac{r}{m} - \gamma\bigr)\theta_1(1,r) + \theta_2(1,r) + \theta_1(1,r) - \theta(1,r)}{2\,\theta(1,r)},
+\]
+which simplifies immediately to~\eqref{eq:unit-finite-ub}. Setting $r = 1$ ($\theta = 1$, $\theta_1 = \theta_2 = \frac{1}{2}$) yields $\frac{\kEM^{\mathrm{unit}}}{m} \leq 1 - \frac{\gamma}{4} + \frac{5}{4m}$, i.e.,~\eqref{eq:unit-r1}.
+
+\medskip
+\noindent\textbf{Part (ii).} For each fixed $r > 0$, the coefficient of $\gamma$ in $\Phi_r(\gamma)$ is $-\frac{\theta_1(1,r)}{2\theta(1,r)} < 0$, and $\Phi_r(\gamma) \leq 0 \iff \gamma \geq G(r)$. Hence $\Phiunit(\gamma) = \inf_{r>0} \Phi_r(\gamma)$ is strictly decreasing and satisfies $\Phiunit(\gamma) < 0 \iff \gamma > \inf_{r>0} G(r) = \gamma_c$. By Lemma~\ref{lem:I4}, $G(r)$ attains its unique global minimum $\gamma_c$ at the unique root $r_c = e^{x_c}$ of $H(x) = 0$. The $160$-digit interval enclosure confirms $r_c = 2.0336294493633222535884\ldots$ and $\gamma_c = 3.8882815942916023681556\ldots \in (3, 4)$. For any fixed $\gamma > \gamma_c$, evaluating~\eqref{eq:unit-finite-ub} at the minimizer of $\Phi_r(\gamma)$ gives $\kEM^{\mathrm{unit}}(K_{m,\lfloor\gamma m\rfloor}) \leq \Phiunit(\gamma)\,m + O(1) \to -\infty$.
+
+\medskip
+\noindent\textbf{Part (iii).} At $r = 2$,~\eqref{eq:theta-derivs} gives $\theta(1,2) = \frac{1}{\log 2}$, $\theta_1(1,2) = \frac{1-\log 2}{(\log 2)^2}$, and $\theta_2(1,2) = \frac{\log 2 - 1/2}{(\log 2)^2}$. Substituting into $G(2)$ and~\eqref{eq:unit-finite-ub} yields $G(2) = \frac{1/2 + \log 2}{1 - \log 2} = \gamma_2 < 4$ and $1 + \frac{2\theta_1(1,2)}{2\theta(1,2)} = \frac{1}{\log 2}$, proving~\eqref{eq:unit-r2} and the linear finite-$m$ bound. For $\gamma = 4$, the right-hand side is negative whenever $\frac{2}{m} < \frac{7}{2} - 5\log 2 = 0.034264\ldots$, i.e., for all $m \geq 59$ (and for $\gamma = 5$, whenever $\frac{2}{m} < \frac{9}{2} - 6\log 2 = 0.341117\ldots$, i.e., $m \geq 6$).
+
+Finally, in the exact three-state formula~\eqref{eq:unit-3state-B}, choose $r \in \{1, 2\}$, $s = 2^{-k}$ ($k \in \N_{\geq 1}$), and a rational potential $y \in \mathbb{Q}$. Since $\log s = -k\log 2$,
+\[
+\theta(1, 2^{-k}) = \frac{1 - 2^{-k}}{k\log 2}, \qquad
+\theta_1(1, 2^{-k}) = \frac{k\log 2 - (1 - 2^{-k})}{k^2(\log 2)^2}, \qquad
+\theta_2(1, 2^{-k}) = \frac{2^k - 1 - k\log 2}{k^2(\log 2)^2}.
+\]
+Hence multiplying~\eqref{eq:unit-3state-B} by $k^2(\log 2)^2 > 0$ yields an exact rational polynomial $P_{m,n}(\log 2) = c_2(\log 2)^2 + c_1\log 2 + c_0$ with the same sign as $\calB(\rho,\psi)$. Clearing denominators produces the six explicit integer polynomials in Table~\ref{tab:log2-witnesses}, each strictly negative using only $\frac{693147}{10^6} < \log 2 < \frac{693148}{10^6}$ (formally verified by \texttt{decide} in \texttt{lean/Core.lean} and cross-checked on the full Erbar--Maas Hessian matrices in \texttt{pytest}).
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Explicit rational pure-$\log 2$ negativity certificates from~\eqref{eq:unit-3state-B} for unit-weight $K_{m,n}$ ($D_{m,n} > 0$ is the common denominator clearing $k^2(\log 2)^2 \frac{m+n}{m^2 n}\calB(\rho,\psi)$). Every sign is proved purely by integer arithmetic from $\frac{693147}{10^6} < \log 2 < \frac{693148}{10^6}$ in \texttt{lean/Core.lean}.}
+\label{tab:log2-witnesses}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccr@{}}
+\toprule
+Graph & $(r,\, s,\, y)$ & $D_{m,n}$ & Exact integer polynomial $D_{m,n}\,P_{m,n}(\log 2)$ & $P_{m,n}(\log 2)$ \\
+\midrule
+$K_{1,6}$ & $(1,\, 2^{-4},\, -\frac{1}{4})$ & $16384$ & $-18432(\log 2)^2 - 3200\log 2 + 7875$ & $-0.19524 < 0$ \\
+$K_{1,7}$ & $(1,\, 2^{-4},\, -\frac{1}{4})$ & $14336$ & $-29696(\log 2)^2 - 1440\log 2 + 7425$ & $-0.54692 < 0$ \\
+$K_{1,8}$ & $(1,\, 2^{-4},\, -\frac{1}{4})$ & $65536$ & $-182272(\log 2)^2 + 36225$ & $-0.78351 < 0$ \\
+$K_{1,9}$ & $(1,\, 2^{-4},\, -\frac{1}{4})$ & $384$ & $-1280(\log 2)^2 + 40\log 2 + 225$ & $-0.94337 < 0$ \\
+$K_{2,10}$ & $(1,\, 2^{-4},\, -\frac{4}{25})$ & $80000$ & $-35160(\log 2)^2 - 2592\log 2 + 16605$ & $-0.02605 < 0$ \\
+$K_{49,196}$ & $(2,\, 2^{-7},\, -\frac{1}{200})$ & $2517630976000$ & $1550523272704\log 2 - 1074766866507$ & $-1.034\!\times\!10^{-5} < 0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_aspect_ratio_collapse_and_supporting_line.pdf}
+\caption{(a) Unit-weight aspect-ratio negativity collapse of $\kEM^{\mathrm{unit}}(K_{m,n})/m$: exact limit curve $\Phiunit(\gamma)$ (which is also the exact curvature limit of degree-ratio stars $S_{\gamma,p}$ for all $\gamma \in (0, \gamma_c]$ by Theorem~\ref{thm:degree-ratio-stars}) crossing zero at $\gamma_c = 3.88828 < 4$, compared with the naive $r = 1$ bound $1 - \gamma/4$, the closed-form $r = 2$ bound ($\gamma_2 = 3.88834 < 4$), finite-$m$ upper bounds, and certified negative graphs $K_{49,196}, K_{2,10}, K_{1,6}$. (b) Supporting-line pinching ratio $\alpha(p_{\min}) = (\kappa_{\mathrm{LB}} - \frac{1}{2})/\ddiag(p_{\min})$ for the adaptive line $t^2(\bar r) = \max(1, (2\bar r)^{-1/2})$ climbing monotonically toward $1$ above the universal $6$-line floor $\alpha = 1/3$.}
+\label{fig:collapse}
+\end{figure}
+
+\section{Exact Curvature and Phase Transition of Generalized Degree-Ratio Stars}
+\label{sec:degree-ratio}
+
+We first prove the elementary all-positive Maclaurin lemma that gives a purely hand-checkable proof of Theorem~\ref{thm:degree-ratio-stars}(i) for all $\gamma \in (0, 2]$.
+
+\begin{lemma}[All-Positive Maclaurin Series for $\gamma \leq 2$]
+\label{lem:D-series}
+For every $x > 0$,
+\begin{equation}
+\label{eq:D-series-ineq}
+\sinh x - x - (x - 1 + e^{-x})^2 \;>\; 0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Multiplying $2(\sinh x - x - (x - 1 + e^{-x})^2) = e^x - 2x - e^{-x} - 2(x - 1 + e^{-x})^2$ by $e^{2x} > 0$ gives
+\[
+e^{3x} - (2x^2 - 2x + 2)e^{2x} - (4x - 3)e^x - 2 \;=\; \sum_{n=3}^{\infty} \frac{d_n}{n!}\,x^n,
+\]
+where $d_0 = d_1 = d_2 = 0$ and, for every $n \geq 2$,
+\[
+d_n \;=\; 3^n - 2^{n-1}(n^2 - 3n + 4) + 3 - 4n.
+\]
+Direct evaluation gives $d_3 = 2$, $d_4 = 4$, $d_5 = 2$, $d_6 = 4$, and $d_7 = 114$, all strictly positive. We prove $d_n > 0$ for all $n \geq 7$ by induction: writing $Q_n := n^2 - 3n + 4 > 0$, multiplying the induction hypothesis $3^n > 2^{n-1} Q_n + 4n - 3$ by $3$ yields
+\[
+3^{n+1} \;>\; 2^n\bigl(\tfrac{3}{2}Q_n\bigr) + 12n - 9 \;>\; 2^n Q_{n+1} + 4(n+1) - 3,
+\]
+since $3Q_n - 2Q_{n+1} = n^2 - 7n + 8 = n(n - 7) + 8 \geq 8 > 0$ and $12n - 9 > 4n + 1$ for all $n \geq 7$ (formally verified in \texttt{lean/Core.lean}). Since every term of the Maclaurin series is strictly positive for $n \geq 3$,~\eqref{eq:D-series-ineq} holds for all $x > 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:degree-ratio-stars}]
+\textbf{Exact Bochner identity and star Schur criterion for $S_{\gamma,p}$.} Normalize $\rho_0 = 1$, write $r_v = \rho_v$, $\bar r = \E_p[R]$, shift $\psi_0 = 0$, and write $\bar\psi = \E_p[\psi]$. Since $\pi(0)Q(0,v) = \pi(v)Q(v,0) = \frac{\gamma}{1+\gamma}p_v$, $(L\psi)_0 = \gamma\bar\psi$, $(L\psi)_v = -\psi_v$, $(L\rho)_0 = \gamma(\bar r - 1)$, and $(L\rho)_v = 1 - r_v$, substituting into~\eqref{eq:def-A}--\eqref{eq:def-B} and applying Euler's identity $(1-r)\theta_2 = \theta_2 + \theta_1 - \theta$ yields
+\begin{equation}
+\label{eq:deg-star-bochner}
+\frac{1 + \gamma}{\gamma}\bigl(\calB(\rho,\psi) - \kappa\calA(\rho,\psi)\bigr)
+\;=\; \E_p\!\Bigl[W_{\gamma,\kappa}(1,R;\bar r)\,\psi^2\Bigr] + \gamma\bar\psi\,\E_p\!\Bigl[\theta(1,R)\,\psi\Bigr],
+\end{equation}
+where
+\[
+W_{\gamma,\kappa}(1,r;\bar r) \;:=\; \bigl(\Phi_r(\gamma) - \kappa\bigr)\theta(1,r) + \frac{\gamma}{2}\bar r\,\theta_1(1,r).
+\]
+Testing $\rho_{i_*} = r$, $\rho_j = s \to 0^+$, $\psi_{i_*} = 1$, $\psi_j = 0$ ($p_{i_*} = p_{\min}$) immediately yields the upper bound in~\eqref{eq:deg-ratio-sandwich}. For the lower bound, fix $r \in \R_{>0}^n$ with $W_{\gamma,\kappa}(1, r_i; \bar r) > 0$ for all $i$. Repeating the exact Fenchel--Rockafellar duality of Theorem~\ref{thm:bipartite-dual}(ii)--(iii) with Lagrange multiplier $c = \gamma t^2 > 0$ shows that $\calB(\rho,\cdot) \geq \kappa\calA(\rho,\cdot)$ if and only if
+\begin{equation}
+\label{eq:deg-star-schur}
+\inf_{t > 0}\;\E_p\!\left[\frac{\gamma\bigl(\theta(1,R) - t^2\bigr)^2}{t^2\,W_{\gamma,\kappa}(1,R;\bar r)}\right] \;\leq\; 4.
+\end{equation}
+
+\medskip
+\noindent\textbf{Part (i): Exact lower bound $\kEM(S_{\gamma,p}) > \Phiunit(\gamma)$ for all $\gamma \in (0, \gamma_c]$.} Fix $\gamma \in (0, \gamma_c]$ and set $\kappa := \Phiunit(\gamma) \geq 0$. For any $r \in \R_{>0}^n$, $W_{\gamma,\kappa}(1,r_i;\bar r) \geq \frac{\gamma}{2}\bar r\,\theta_1(1,r_i) > 0$ everywhere. In~\eqref{eq:deg-star-schur}, choose $t^2 = 1$ and the supporting line $L(r) := 2\bigl(1 + \frac{r}{\bar r}\bigr)$, which satisfies $\E_p[L(R)] = 4$ identically. We prove the strict pointwise inequality
+\begin{equation}
+\label{eq:deg-star-pointwise}
+\Delta_\gamma(r, \bar r) \;:=\; \bigl(\Phi_r(\gamma) - \Phiunit(\gamma)\bigr)\theta(1,r) + \frac{\gamma}{2}\bar r\,\theta_1(1,r) - \frac{\gamma\bigl(\theta(1,r) - 1\bigr)^2}{2\bigl(1 + r/\bar r\bigr)} \;>\; 0
+\end{equation}
+for all $r > 0$ and all $\bar r > 0$:
+
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Case 1 ($r \geq 1$):} By Lemma~\ref{lem:upper-tail}, $(\theta(1,r) - 1)^2 \leq r\theta_1(1,r)$, so $\frac{\gamma(\theta(1,r)-1)^2}{2(1+r/\bar r)} < \frac{\gamma r\theta_1(1,r)}{2 r/\bar r} = \frac{\gamma}{2}\bar r\,\theta_1(1,r)$ strictly (at $r=1$ the left side is $0$ and the right side is $\frac{\gamma}{4}\bar r > 0$). Hence $\Delta_\gamma(r, \bar r) > (\Phi_r(\gamma) - \Phiunit(\gamma))\theta(1,r) \geq 0$ for every $\gamma > 0$.
+
+\item \emph{Case 2 ($r \in (0, 1]$):} Write $v := r/\bar r > 0$, $B := r\theta_1(1,r) > 0$, and $A := (1 - \theta(1,r))^2 \geq 0$. We eliminate $\bar r$ exactly via the algebraic identity
+\begin{equation}
+\label{eq:exact-rbar-elim}
+\frac{B}{v} - \frac{A}{1+v}
+\;=\; \begin{cases}
+\dfrac{(B-A)v + B}{v(1+v)} > 0 & \text{if } \sqrt{A} \leq \sqrt{B}, \\[10pt]
+-(\sqrt{A} - \sqrt{B})^2 + \dfrac{\bigl(\sqrt{B} - v(\sqrt{A}-\sqrt{B})\bigr)^2}{v(1+v)} \geq -(\sqrt{A}-\sqrt{B})^2 & \text{if } \sqrt{A} > \sqrt{B}.
+\end{cases}
+\end{equation}
+Substitute $r = e^{-x}$ ($x \geq 0$) and set $u := x - 1 + e^{-x} \geq 0$. From~\eqref{eq:theta-derivs}, $1 - \theta(1,e^{-x}) = \frac{u}{x}$ and $\theta_1(1, e^{-x}) = \frac{u}{x^2}$, so $\sqrt{A} = \frac{u}{x}$ and $\sqrt{B} = \frac{e^{-x/2}\sqrt{u}}{x}$. Remarkably,
+\[
+\sqrt{A} \leq \sqrt{B} \;\Longleftrightarrow\; u \leq e^{-x} \;\Longleftrightarrow\; x - 1 + e^{-x} \leq e^{-x} \;\Longleftrightarrow\; x \leq 1.
+\]
+Hence on the entire interval $r \in [e^{-1}, 1]$ ($0 \leq x \leq 1$),~\eqref{eq:exact-rbar-elim} gives $\frac{\gamma}{2}(\bar r\theta_1 - \frac{(1-\theta)^2}{1+r/\bar r}) > 0$ strictly, so $\Delta_\gamma(r, \bar r) > 0$ immediately for all $\gamma > 0$.
+
+Now assume $r = e^{-x} \in (0, e^{-1})$, i.e., $x > 1$. Since $\Phiunit(\gamma) \leq \Phi_1(\gamma) = 1 - \frac{\gamma}{4}$,~\eqref{eq:exact-rbar-elim} yields
+\[
+2x^2\,\Delta_\gamma(e^{-x}, \bar r)
+\;\geq\; \bigl(e^x - x - 2 + (x+1)e^{-x}\bigr) + \gamma\left[\frac{-x + 2 - (x+2)e^{-x}}{2} - \bigl(u - e^{-x/2}\sqrt{u}\bigr)^2\right].
+\]
+For every $x > 1$, the function $\varphi_1(x) := -x + 2 - (x+2)e^{-x}$ satisfies $\varphi_1(1) = 1 - 3e^{-1} < 0$ and $\varphi_1'(x) = -1 + (x+1)e^{-x} < 0$, so the bracket multiplying $\gamma$ is strictly negative for all $x > 1$. Thus the right-hand side is \emph{strictly decreasing in $\gamma$}:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{Purely analytical regime $\gamma \in (0, 2]$:} Evaluating at $\gamma = 2$ and dropping the helpful $-e^{-x/2}\sqrt{u}$ term inside $(u - e^{-x/2}\sqrt{u})^2 < u^2$ gives
+\[
+2x^2\,\Delta_\gamma(e^{-x}, \bar r) \;>\; e^x - 2x - e^{-x} - 2u^2 \;=\; 2\bigl(\sinh x - x - (x-1+e^{-x})^2\bigr) \;>\; 0
+\]
+for all $x > 0$ by Lemma~\ref{lem:D-series}.
+\item \emph{Full regime $\gamma \in (0, 4]$ (hence all $\gamma \in (0, \gamma_c]$ since $\gamma_c < 4$):} Evaluating at $\gamma = 4$ gives $2x^2\,\Delta_\gamma(e^{-x}, \bar r) \geq F(x)$, where
+\begin{equation}
+\label{eq:def-Fx}
+F(x) \;:=\; e^x - 3x + 2 - (x+3)e^{-x} - 4\bigl(u - e^{-x/2}\sqrt{u}\bigr)^2, \qquad u = x - 1 + e^{-x}.
+\end{equation}
+For all $x \geq 5$, we have $0 < u - e^{-x/2}\sqrt{u} < u < x$ and $(x+3)e^{-x} \leq 8e^{-5} < 1$, whence $F(x) > e^x - 4x^2 - 3x + 1 =: g_5(x)$. Since $g_5(5) = e^5 - 114 > 34 > 0$, $g_5'(5) = e^5 - 43 > 0$, and $g_5''(x) = e^x - 8 > 0$ for all $x \geq 5$, we obtain $F(x) > 34 > 0$ for all $x \geq 5$. On the compact one-dimensional interval $x \in [1, 5]$, Pillar~4 of our $160$-digit interval certifier evaluates $F$ across $256$ uniform subintervals and certifies $\min_{x \in [1, 5]} F(x) \geq 0.01583294 > 0$.
+\end{itemize}
+\end{itemize}
+Dividing~\eqref{eq:deg-star-pointwise} by $L(r)W_{\gamma,\kappa} > 0$ and taking $\E_p$ already yields $\kEM(S_{\gamma,p}) \geq \Phiunit(\gamma)$. To obtain strict inequality uniformly over the non-compact domain $r \in \R_{>0}^n$, we bound $\Delta_\gamma(r, \bar r)/\theta(1,r)$ strictly away from $0$ in all three regimes using $v := r/\bar r \leq p_{\min}^{-1}$:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+\item On $r \geq 1$, $v(1+v) \leq p_{\min}^{-1}(1 + p_{\min}^{-1}) = (1 + p_{\min})/p_{\min}^2$ and $\frac{r\theta_1(1,r)}{\theta(1,r)} \geq \frac{1}{2}$ (since $\theta_1(1,e^x) = \frac{e^x-1-x}{x^2} \geq \frac{1}{2}$ and $\theta(1,e^x) = \frac{e^x-1}{x} \leq e^x$ for all $x > 0$), so Lemma~\ref{lem:upper-tail} gives
+\[
+\frac{\Delta_\gamma(r,\bar r)}{\theta(1,r)}
+\;\geq\; \frac{\gamma}{2\theta(1,r)}\left(\frac{r\theta_1}{v} - \frac{r\theta_1}{1+v}\right)
+\;=\; \frac{\gamma\,r\theta_1(1,r)}{2\,v(1+v)\,\theta(1,r)}
+\;\geq\; \frac{\gamma p_{\min}^2}{4(1 + p_{\min})}.
+\]
+\item On $r = e^{-x} \in [e^{-1}, 1]$ ($0 \leq x \leq 1$), $\theta(1,r) \leq 1$, $r \geq e^{-1}$, and $\theta_1(1,e^{-x}) = \frac{x-1+e^{-x}}{x^2} \geq \frac{1}{2} - \frac{x}{6} \geq \frac{1}{3}$, so the first branch of~\eqref{eq:exact-rbar-elim} gives $\frac{\Delta_\gamma(r,\bar r)}{\theta(1,r)} \geq \frac{\gamma r\theta_1(1,r)}{2v(1+v)} \geq \frac{\gamma p_{\min}^2}{18(1 + p_{\min})}$.
+\item On $r = e^{-x} \in (0, e^{-1})$ ($x > 1$), $\frac{\Delta_\gamma(e^{-x},\bar r)}{\theta(1,e^{-x})} \geq \frac{F(x)}{2x(1-e^{-x})} \geq \min\bigl(\frac{0.01583}{10},\, \frac{34}{10}\bigr) > 0.0015$ (for $x \geq 5$, $\frac{e^x - 4x^2 - 3x + 1}{2x}$ is increasing and exceeds $3.4$).
+\end{itemize}
+Setting $\eta := \min\bigl(\frac{\gamma p_{\min}^2}{18(1+p_{\min})},\, 0.0015\bigr) > 0$ therefore yields $\Delta_\gamma(r, \bar r) \geq \eta\,\theta(1,r)$ for all $r > 0$ and $\bar r \geq p_{\min} r$, proving the uniform strict lower bound $\kEM(S_{\gamma,p}) \geq \Phiunit(\gamma) + \eta > \Phiunit(\gamma)$ for every finite $p$.
+
+Letting $p_{\min} \to 0^+$ in~\eqref{eq:deg-ratio-sandwich} immediately yields~\eqref{eq:deg-ratio-limit}. On a continuous-leaf star $S_{\gamma,\mu}$, the identical proof gives $\kEM(S_{\gamma,\mu}) \geq \Phiunit(\gamma)$ for $\gamma \in (0, \gamma_c]$, while testing a spike of mass $\varepsilon \to 0^+$ yields $\kEM(S_{\gamma,\mu}) \leq \Phiunit(\gamma)$ for all $\gamma > 0$. Since $\Phiunit(\gamma) > 0$ for $\gamma < \gamma_c$, $\Phiunit(\gamma_c) = 0$, and $\Phiunit(\gamma) < 0$ for $\gamma > \gamma_c$, $\gamma_c$ is the exact positivity-to-negativity phase-transition threshold.
+
+\medskip
+\noindent\textbf{Part (ii): Sign classification of unit-weight stars $K_{1,n}$.} Since $(K_{1,n}, Q_{\mathrm{unit}}) = S_{n, (1/n, \dots, 1/n)}$:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+\item For $n = 1$, $K_{1,1} = K_2$ has $\kEM^{\mathrm{unit}}(K_2) = 2 > 0$.
+\item For $n \in \{2, 3\}$, we have $n < \gamma_c = 3.88828\ldots$, so Part~(i) immediately gives $\kEM^{\mathrm{unit}}(K_{1,n}) > \Phiunit(n) > 0$.
+\item For $n = 4$, test $t^2 = 1$ and $L(r) = 2(1 + r/\bar r)$ in~\eqref{eq:deg-star-schur} for $S_{4, (1/4, 1/4, 1/4, 1/4)}$ at $\kappa_0 := 0.0015 > 0$. On $r \in (0, 1]$, since $\Phi_r(4) \geq 0$ for all $r \in (0, 1]$ by Lemma~\ref{lem:I4}(i) (as $G(r) > 4$ on $(0,1)$ and $G(1) = 4$), the uniform margin estimates above (using $p_{\min} = \frac{1}{4}$, $\gamma = 4$, $\frac{\gamma p_{\min}^2}{18(1+p_{\min})} = \frac{1}{90} > 0.011 > \kappa_0$) already prove $W_{4,0}(1,r;\bar r) - \frac{4(1-\theta)^2}{2(1+r/\bar r)} \geq \kappa_0\,\theta(1,r)$. On $r \geq 1$, because $p_i \equiv \frac{1}{4}$, every coordinate satisfies $v := r/\bar r \leq 4$, whence $v(1 + v) \leq 20$. By Lemma~\ref{lem:upper-tail},
+\[
+2\bar r\,\theta_1(1,r) - \frac{2(\theta(1,r) - 1)^2}{1 + r/\bar r}
+\;\geq\; \frac{2r\theta_1(1,r)}{v} - \frac{2r\theta_1(1,r)}{1+v}
+\;=\; \frac{2r\theta_1(1,r)}{v(1+v)}
+\;\geq\; \frac{1}{10}r\,\theta_1(1,r).
+\]
+Meanwhile, since $\Phi_r(\gamma_c) \geq \Phiunit(\gamma_c) = 0$ and $\gamma_c > 3.888$,
+\[
+\Phi_r(4)\theta(1,r)
+\;=\; \Phi_r(\gamma_c)\theta(1,r) - \frac{4-\gamma_c}{2}\theta_1(1,r)
+\;>\; -0.056\,\theta_1(1,r)
+\;\geq\; -0.056\,r\,\theta_1(1,r).
+\]
+Adding the two inequalities and using $\frac{r\theta_1(1,r)}{\theta(1,r)} \geq \frac{1}{2}$ yields
+\[
+W_{4,0}(1,r;\bar r) - \frac{4(\theta(1,r) - 1)^2}{2(1+r/\bar r)} \;>\; 0.044\,r\,\theta_1(1,r) \;\geq\; 0.022\,\theta(1,r) \;>\; \kappa_0\,\theta(1,r)
+\]
+for every $r \geq 1$. Hence~\eqref{eq:deg-star-schur} holds at $\kappa_0 = 0.0015$ for all $r \in \R_{>0}^4$, proving $\kEM^{\mathrm{unit}}(K_{1,4}) \geq 0.0015 > 0$.
+\item For $n \in \{6, 7, 8, 9\}$, Table~\ref{tab:log2-witnesses} provides explicit pure-$\log 2$ negativity witnesses; for all $n \geq 10$, the logarithm-free bound~\eqref{eq:unit-r1} gives $\kEM^{\mathrm{unit}}(K_{1,n}) \leq \frac{9 - n}{4} \leq -\frac{1}{4} < 0$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Discussion, Quantum Comparison, and Open Problems}
+\label{sec:discussion}
+
+\paragraph{Normalization Dichotomy and Classical-vs-Complete Quantum Curvature.}
+The contrast between Theorems~\ref{thm:bipartite-dual}--\ref{thm:bipartite-rw} and Theorems~\ref{thm:unit-collapse}--\ref{thm:degree-ratio-stars} highlights a sharp sensitivity of entropic Ricci curvature to generator normalization on degree-heterogeneous graphs. On $K_{m,4m}$, the graph has diameter~$2$, unit-weight spectral gap $\lambda_1 = m \to \infty$, and $4m^2 - 4m + 1$ four-cycles containing every edge, yet $\kEM^{\mathrm{unit}}(K_{m,4m}) \leq -0.024769\,m + O(1) \to -\infty$, whereas the random-walk chain satisfies $\kEM(K_{m,4m}, Q_{\mathrm{RW}}) \geq \frac{1}{8m} > 0$ (and empirically stays strictly above $\frac{1}{2}$).
+
+On \emph{balanced} complete bipartite graphs $K_{n,n}$ ($\gamma = 1$), the two normalizations coincide up to the exact factor $n$ ($Q_{\mathrm{unit}} = n Q_{\mathrm{RW}}$). By Theorem~\ref{thm:bipartite-rw}(iii), $\kBE^{\mathrm{unit}}(K_{n,n}) = n \cdot \frac{2}{n} = 2$ for every $n \geq 2$. In the noncommutative setting, recent work on quantum complete Carlen--Maas entropic Ricci curvature~\cite{Eriksson2026ADE} established $\kCMcb(K_{n,n}, Q_{\mathrm{unit}}) = 2$ for all $n \geq 2$ (saturating the Bakry--\'Emery ancilla ceiling). By contrast, Theorem~\ref{thm:bipartite-dual}(iv) proves $\kEM^{\mathrm{unit}}(K_{n,n}) \geq \frac{1}{2}$ unconditionally, and whenever $\kEM(K_{n,n}, Q_{\mathrm{RW}}) \geq \frac{1}{2}$ (Open Problem~\ref{prob:bipartite-half} below), the classical curvature $\kEM^{\mathrm{unit}}(K_{n,n}) = \frac{n}{2} + \Theta(\sqrt{n/\log n})$ exhibits an unbounded $\Theta(n)$ separation above the constant complete quantum curvature $\kCMcb(K_{n,n}) = 2$.
+
+\begin{openproblem}[Exact Curvature of Complete Bipartite Random Walks]
+\label{prob:bipartite-half}
+Prove that for all $m, n \geq 1$ and all positive probability distributions $\pi_L$ on $L$ and $\pi_R$ on $R$,
+\[
+\kEM(K_{m,n}, \pi_L, \pi_R) \;>\; \frac{1}{2},
+\]
+and determine whether $\kEM(K_{m,n}, Q_{\mathrm{RW}}) = \frac{1}{2} + \frac{\sqrt{2}+o(1)}{\sqrt{\max(m,n)\log\max(m,n)}}$ for all $1 \leq m \leq n$ as $n \to \infty$.
+\end{openproblem}
+
+The doubly-stochastic flow dual~\eqref{eq:flow-dual} isolates the exact obstruction to lifting the star proof to $m, n \geq 2$: any constant flow $f \equiv c$ (which drops the $4$-cycle curl constraint) can dip slightly below $\frac{1}{2}$ on skewed weighted $K_{2,2}$ (to $0.49895$), whereas the two-parameter geometric-mean doubly-stochastic flow
+\[
+f_{\mathrm{GM}}(u,v) \;=\; c + \lambda\,\theta(1, s)\bigl(\sqrt{a_u} - \E_{\pi_L}[\sqrt{a}]\bigr)\bigl(\sqrt{b_v} - \E_{\pi_R}[\sqrt{b}]\bigr)
+\]
+cancels the $a_u = b_v \gg 1$ diagonal growth identically and remained strictly positive (minimum $+0.1079$) across $40{,}000$ extreme random trials and $80$ adversarial Nelder--Mead searches at $\kappa = \frac{1}{2}$. Establishing an analytical lower bound for $f_{\mathrm{GM}}$ (or an exact primal Schur-complement bound) would resolve Open Problem~\ref{prob:bipartite-half}.
+
+\begin{openproblem}[Lifting Theorem~\ref{thm:degree-ratio-stars} to Unit-Weight $K_{m,n}$ ($m \geq 2$) and Exact Sign of $K_{1,5}$]
+\label{prob:unit-sharp}
+Theorem~\ref{thm:degree-ratio-stars} proves that $\lim_{p_{\min}\to 0^+} \kEM(S_{\gamma,p}) = \Phiunit(\gamma)$ for all $\gamma \in (0, \gamma_c]$ on degree-ratio stars ($m = 1$). Does the corresponding lower limit $\lim_{m \to \infty} \kEM^{\mathrm{unit}}(K_{m, \lfloor \gamma m \rfloor})/m = \Phiunit(\gamma)$ hold for complete bipartite graphs with $m \geq 2$ and $\gamma \in (1, \gamma_c]$ as well? Furthermore, prove rigorously that the sole remaining unit-weight star $K_{1,5}$ satisfies $\kEM^{\mathrm{unit}}(K_{1,5}) > 0$.
+\end{openproblem}
+
+\section*{Data and Code Availability}
+All verification artifacts---the standalone \texttt{Init}-only Lean~4.36.0 kernel (\nolinkurl{lean/Core.lean}, \nolinkurl{lean/AuditAxioms.lean}), the AST-audited zero-float $160$-digit certifier (\nolinkurl{src/certify_star_bipartite_curvature.py}), the canonical JSON certificate (\nolinkurl{artifacts/certificate_star_bipartite_160dps.json}), the figure generation script, and the \texttt{pytest} suite---are publicly archived under the MIT license at \url{https://github.com/lluiseriksson/entropic-ricci-stars-bipartite-sqrtlog}.
+
+{\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{BakryEmery1985}
+D.~Bakry and M.~\'Emery,
+\emph{Diffusions hypercontractives},
+S\'eminaire de Probabilit\'es XIX, Lecture Notes in Math.\ \textbf{1123}, Springer (1985), 177--206.
+
+\bibitem{BobkovTetali2006}
+S.~G.~Bobkov and P.~Tetali,
+\emph{Modified logarithmic Sobolev inequalities in discrete settings},
+J.\ Theoret.\ Probab.\ \textbf{19} (2006), no.~2, 289--336.
+
+\bibitem{Cushing2020}
+D.~Cushing, S.~Kamtue, J.~Koolen, S.~Liu, F.~M\"unch, and N.~Peyerimhoff,
+\emph{Rigidity of the Bonnet--Myers inequality for graphs with respect to Ollivier Ricci curvature},
+Adv.\ Math.\ \textbf{369} (2020), 107188.
+
+\bibitem{ErbarMaas2012}
+M.~Erbar and J.~Maas,
+\emph{Ricci curvature of finite Markov chains via convexity of the entropy},
+Arch.\ Ration.\ Mech.\ Anal.\ \textbf{206} (2012), no.~3, 997--1038.
+
+\bibitem{ErbarMaasTetali2015}
+M.~Erbar, J.~Maas, and P.~Tetali,
+\emph{Discrete Ricci curvature bounds for Bernoulli--Laplace and random transposition models},
+Ann.\ Fac.\ Sci.\ Toulouse Math.\ (6) \textbf{24} (2015), no.~4, 781--800.
+
+\bibitem{FathiMaas2016}
+M.~Fathi and J.~Maas,
+\emph{Entropic Ricci curvature bounds for discrete interacting systems},
+Ann.\ Appl.\ Probab.\ \textbf{26} (2016), no.~3, 1774--1806.
+
+\bibitem{GaoQuastel2003}
+F.~Gao and J.~Quastel,
+\emph{Exponential decay of entropy in the random transposition and Bernoulli--Laplace models},
+Ann.\ Appl.\ Probab.\ \textbf{13} (2003), no.~4, 1591--1600.
+
+\bibitem{LinLuYau2011}
+Y.~Lin, L.~Lu, and S.-T.~Yau,
+\emph{Ricci curvature of graphs},
+Tohoku Math.\ J.\ (2) \textbf{63} (2011), no.~4, 605--627.
+
+\bibitem{Maas2011}
+J.~Maas,
+\emph{Gradient flows of the entropy for finite Markov chains},
+J.\ Funct.\ Anal.\ \textbf{261} (2011), no.~8, 2250--2292.
+
+\bibitem{Mielke2013}
+A.~Mielke,
+\emph{Geodesic convexity of the relative entropy in reversible Markov chains},
+Calc.\ Var.\ Partial Differential Equations \textbf{48} (2013), no.~1--2, 1--31.
+
+\bibitem{Ollivier2009}
+Y.~Ollivier,
+\emph{Ricci curvature of Markov chains on metric spaces},
+J.\ Funct.\ Anal.\ \textbf{256} (2009), no.~3, 810--864.
+
+\bibitem{Schmuckenschlager1998}
+M.~Schmuckenschl\"ager,
+\emph{Curvature of nonlocal Markov generators},
+in \emph{Convex Geometric Analysis}, MSRI Publ.\ \textbf{34}, Cambridge Univ.\ Press (1998), 189--197.
+
+\bibitem{Eriksson2026ADE}
+L.~Eriksson,
+\emph{Coplanar-Axis Dichotomy in $\mathrm{SU}(2)$, Non-Abelian Equivariant Transference, Complete ADE Finite Gauge-Subgroup Curvature Chasms, Exact Complete Curvature of $K_{n,n}$, and Minimal Regular $K_3$/Qutrit Separation},
+AIRR Archive \texttt{ARR-2026-4VYMTGKXKQ9H3T5C} (2026), \url{https://airr.science/papers/ARR-2026-4VYMTGKXKQ9H3T5C/}.
+
+\bibitem{Eriksson2026Johnson}
+L.~Eriksson,
+\emph{Universal Fractional Triangle--Square Bochner--Bregman Decomposition and Sharp Entropic Ricci Curvature on Complete, Johnson, Grassmann, and Tur\'an Graphs},
+AIRR Archive \texttt{ARR-2026-4NP808DGZP9JFS3C} (2026), \url{https://airr.science/papers/ARR-2026-4NP808DGZP9JFS3C/}.
+
+\end{thebibliography}
+}
+
+\end{document}

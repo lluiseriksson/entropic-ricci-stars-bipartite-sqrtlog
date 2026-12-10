@@ -1,0 +1,43 @@
+name: Verify Entropic Ricci Stars & Bipartite Curvature
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install mpmath numpy pytest
+
+      - name: Install Lean 4.36.0 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Build Init-only Lean 4.36.0 kernel and audit axioms
+        working-directory: lean
+        run: |
+          lean --version
+          lean -DwarningAsError=true -o Core.olean Core.lean
+          LEAN_PATH=. lean -DwarningAsError=true AuditAxioms.lean
+
+      - name: Run zero-float 160-digit exact certifier
+        run: |
+          python src/certify_star_bipartite_curvature.py
+
+      - name: Run strict pytest -W error suite
+        run: |
+          pytest -W error -v
